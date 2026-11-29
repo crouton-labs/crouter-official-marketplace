@@ -11,7 +11,7 @@ Issues and pull requests are welcome at [github.com/crouton-labs/crouter-officia
 
 ## Set up
 
-You need Git and Node.js to run the validator. The repository pins no Node version, and CI uses whatever Node GitHub's `ubuntu-latest` runner provides. To try a plugin, you also need [crouter](https://github.com/crouton-labs/crouter) installed. There is nothing to install or build.
+You need Git and Node.js to run the validator. The repository pins no Node version, and CI uses whatever Node GitHub's `ubuntu-latest` runner provides. To try a plugin, you also need [crouter](https://www.npmjs.com/package/@north-light/cli) installed. There is nothing to install or build.
 
 ```bash
 git clone git@github.com:crouton-labs/crouter-official-marketplace.git
