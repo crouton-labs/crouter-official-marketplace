@@ -1,7 +1,7 @@
 ---
 kind: knowledge
 when-and-why-to-read: When a branch is ready to become or update a pull request, this knowledge should be read because it keeps the branch reviewable, current with its target, and safely watched until CI and review work settle.
-short-form: Prepare an owned branch, rebase it linearly, prove repository CI parity, open a reviewer-facing PR, and watch it to a green no-merge boundary.
+short-form: Prepare an owned branch, rebase it linearly, prove repository CI parity, open a reviewer-facing PR, watch it until ready, and merge only when repository or user policy grants approval.
 slash: true
 surfaces:
   - on: boot
@@ -64,11 +64,11 @@ Diagnose a failing check before changing anything, and distinguish a regression 
 
 Delegate genuinely independent failures or review items with `crtr node new --worktree <pr-branch>`. Give each child the exact item, acceptance evidence, and exclusive paths. Do not give concurrent children overlapping files or a shared index. Each child verifies its owned change, commits only its named paths, reports its commit, and lands its managed worktree serially. Inspect the landed result before pushing the PR branch. Keep coupled fixes in one owner rather than creating a coordination layer.
 
-## 5. Finish without merging
+## 5. Finish: merge only with standing approval
 
-The loop completes when the PR remains open, every required check is terminal and passing or otherwise accepted by repository policy, required review state is satisfied, and every comment or review item is fixed or answered with no unresolved activity. Cancel both watchers, record the final PR state and handled items, and report the PR URL, target, commits, verification, and any accepted exception.
+The PR is ready when every required check is terminal and passing or otherwise accepted by repository policy, required review state is satisfied, and every comment or review item is fixed or answered with no unresolved activity.
 
-Do not merge, close, or mark downstream work complete. A repository or user decides the merge and any post-merge transition. If another actor closes or merges the PR, cancel both watchers and report that observed state instead of taking another branch action.
+Merge decisions belong to the user and repository policy, not to this loop. Before finishing, check the loaded preferences and repository guidance for a merge approval and a merge method. When one grants approval, merge the ready PR with the method it names (or the only method the repository allows), never with an admin bypass, and continue with the post-merge steps below. When none grants approval, leave the PR open, cancel both watchers, and report the PR URL, target, commits, verification, and any accepted exception. Never close a PR or mark downstream work complete on your own. If another actor closes or merges the PR, cancel both watchers and report that observed state instead of taking another branch action.
 
 A merge that lands while checks are still running does not end the loop silently. The post-merge run on the target still has to go green, because a release or publish job gated behind those checks is skipped when they fail. Follow that run to a terminal result, rerun failed jobs when the failure is a flake, and treat the downstream consumers of the released artifact as unfinished work until it exists.
 
