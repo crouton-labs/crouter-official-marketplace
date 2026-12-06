@@ -9,6 +9,7 @@ surfaces:
     if:
       cwd:
         imatches: "^(?!/work(/|$))"
+      projectFiles: tsconfig.json
 ---
 
 Before grepping for a symbol — where it is declared, who calls it, what breaks if it changes — run `crtr tsym -h`. Its answers come from the TypeScript compiler, not text matching.
