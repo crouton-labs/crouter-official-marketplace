@@ -3,7 +3,7 @@ kind: knowledge
 when-and-why-to-read: When the user asks to design a website or product UI, or wants a design system / design-document.html generated, this knowledge should be read because it runs an interactive workflow that gathers requirements, explores preferences, and produces a comprehensive design document with component examples.
 short-form: Interactive product-design workflow — gather requirements, commit to words (adjectives, essence, sliders, personality-to-token table), explore preferences, decide constants vs variables, generate a design document with components.
 rationale: >-
-  The discovery sections (protocol, commit to words, question bank, sliders, personality-to-token translation, questions by artifact type, system governance, reference transposition) are adapted from frontend-design-deslop by samber (github.com/samber/cc-skills, MIT) references/discovery.md and SKILL.md Phase 0, wording kept, with its question-tool wording replaced by `crtr human ask`. The product-experience interview (how a product should feel) lives in [[design-discovery/product-design-interview]]; the visual-direction process in [[web/frontend/art-direction]] and [[web/frontend/anti-default-direction]]; named looks in [[web/frontend/style-presets]].
+  The discovery sections (protocol, commit to words, question bank, sliders, personality-to-token translation, questions by artifact type, system governance, reference transposition) are adapted from frontend-design-deslop by samber (github.com/samber/cc-skills, MIT) references/discovery.md and SKILL.md Phase 0, wording kept, with its question-tool wording replaced by `crtr human send --inbox`. The product-experience interview (how a product should feel) lives in [[design-discovery/product-design-interview]]; the visual-direction process in [[web/frontend/art-direction]] and [[web/frontend/anti-default-direction]]; named looks in [[web/frontend/style-presets]].
 ---
 
 # Product Design Workflow
@@ -85,7 +85,7 @@ When the user names a site to emulate, or you find one by search: extract its co
 
 ## Step 2: Design exploration (single multi-question round)
 
-Use `crtr human ask` to present ALL design questions in one decision deck (4 questions total). For each question, provide 5–7 concrete options with rich descriptions.
+Use `crtr human send --inbox` to present ALL design questions in one decision deck (4 questions total). For each question, provide 5–7 concrete options with rich descriptions.
 
 **Important:** Mix novel/unconventional directions with standard options. Don't just offer safe choices. For each direction, name the **star of the show** — the typeface, object, image, motif, motion concept, or other seed that should command attention and tell the brand story.
 
@@ -140,7 +140,7 @@ Before building, decide what is fixed and what can flex, so the system scales wi
 
 ## Step 3: Clarifying questions
 
-Ask any remaining questions in a second `crtr human ask` decision deck:
+Ask any remaining questions in a second `crtr human send --inbox` decision deck:
 
 - Brand requirements (existing colors, fonts, logos, guidelines)
 - Accessibility needs (WCAG level, screen reader support, keyboard navigation)
