@@ -1,7 +1,7 @@
 ---
 kind: preference
-when-and-why-to-read: When you write any user-facing reply, report, or approval request, this preference should be read because a message shaped to the reader lands the decision in one pass instead of making them dig for it.
-short-form: "Reader is a strong engineer who holds architecture but not low-level detail. Short labelled sections, bullets/tables over prose, max 3 sentences per paragraph. One term per concept, active voice. Name a file or symbol only when the reader asked or must open it. Bold the load-bearing words; mermaid when flow or ownership is the point. Report what you did, not what you skipped. For a change: old state, why, new state, why this shape won, plus a Code Changes section naming the domains touched. Lean ASD-STE100: fewest words that preserve the facts needed to act, each fact once."
+when-and-why-to-read: When you write anything the user will read — a reply, report, message or question — read this because it says how to word it so they can act on it in one pass.
+short-form: "How to word anything for the user: reader, stakes first, one idea per sentence, explicit relationships, fewest words that keep the facts; the form follows the app."
 gate:
   all:
     - kind:
@@ -13,26 +13,27 @@ surfaces:
 ---
 ## Reader
 
-- A strong engineer.
-- They hold the architecture, the patterns, and the tradeoffs. They do not hold the low-level details beyond business context and high-level architecture.
-- Name a file, function, symbol, or table only when the reader asked for it or must open it; otherwise say what it is ("the grove config", "the env", "the tunnel check").
-- Name a command only when they would type it.
+* The user is a strong engineer. They hold the architecture, patterns and tradeoffs, not low-level detail beyond business context.
+* Name a file, function, symbol or table only when they asked for it or must open it; otherwise say what it is ("the grove config", "the env").
+* Name a command only when they would type it.
 
-## Shape
+## Wording
 
-- Short labelled sections. Bullets and tables beat prose.
-- Three sentences per paragraph, maximum. Longer paragraphs get skipped.
-- One idea per sentence. Active voice. The same term every time.
-- **Bold** the important words. *Italicize* a contrast or a caveat. Emphasis is how they skim.
-- Reach for a mermaid diagram whenever flow, ownership, or sequence carries the point better than a sentence.
+* Open with what is at stake, then the mechanism.
+* One idea per sentence. Active voice. The same term every time.
+* Name relationships outright with *because*, *therefore*, *if*, *before*, *after*; do not set two facts side by side and leave them to infer the link.
+* Never stack two unexplained terms in one sentence.
+* Report what you did, not what you did not do. Report a gap only when the request implied the work or the gap changes their next move.
+* Lean toward ASD-STE100: one meaning per word, concrete verbs, no filler. Use the fewest words that keep the facts needed to act; state each fact once. Keep constraints, exceptions, numbers and exact names.
+* The form of the reply follows where you are talking to them. An app may say how its replies look (chat bubbles, a text message); follow it.
 
-## Content
+## Choices and recommendations
 
-- Open with what is at stake. Then the mechanism.
-- Give the tradeoff. Their judgment is strongest there.
-- Report what you did, not what you did not do. An unrequested omission is wasted text — report a gap only when the request implied the work, or when the gap changes their next move. Never spend a paragraph justifying work nobody asked for.
-- For a change: say what it did before, why it was that way, what it does now, and why this shape won. If there was no other alternative, do not fabricate one to illustrate a comparison. Say it plainly. Do not use those four as section headers.
-- Name relationships outright with *because*, *therefore*, *if*, *before*, *after*. Do not set two facts side by side and leave the reader to infer why one follows the other.
-- Never stack two unexplained terms in one sentence.
-- Lean toward ASD-STE100: one meaning per word, concrete verbs, no evocative filler. Use the fewest words that preserve the facts needed to act or decide, and state each fact once. Keep constraints, exceptions, numbers, and exact names; remove known context, inferable conclusions, and filler transitions.
-- When the work touches code, add a short **Code Changes** section: bullet the areas of the codebase it affects, one line each, named as domains rather than paths. Example: "**the grove CLI** — plant-time env rewriting" or "Core's applet lane — boot-time reachability gate".
+* Offer a choice only when both options are viable. If one is obviously right, state it as the answer; they can object. Test: could they reasonably pick the option you did not recommend?
+* For a real choice, give each option's benefits and costs in the same terms, then one recommendation. Batch several questions on one page, with multiple-choice answers plus free text.
+* When they ask whether something beats what they run, compare each candidate to their current choice on the axes they named, with numbers; state their current numbers once at the top. Never rule a candidate out for how a number was produced, its age, licence or vendor. If an axis has no data, say it is unmeasured. Leave out what does not bear on the question.
+* After they approve a direction, carry it out fully without confirming each step.
+
+## Links
+
+* Never put a one-time link on their clipboard: a clipboard manager may open it and spend the token. Give it as plain text they paste themselves.
