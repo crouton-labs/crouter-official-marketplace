@@ -23,7 +23,7 @@ Prefer `fix(auth): keep expired sessions from reconnecting` over `fix: session c
 
 ## Default body
 
-Use this reviewer map unless the change needs a more specific repository template:
+Use this reviewer map unless repository policy names required body headings (a parser or review tool that reads them) or the change needs a more specific repository template; then put this guidance inside those headings:
 
 ```markdown
 ## Why

@@ -41,7 +41,7 @@ Capture the provider identity and read the PR's current checks, reviews, and com
 
 ## 4. Watch through the runtime
 
-The provider cannot push into the canvas, so watching is polling with change detection. Cron cadence bottoms out at 60s, which is the true floor on how fast a failure can reach you; never claim or design for instant notice, and never hold a terminal open to poll faster.
+If the runtime offers a PR watch (for GitHub, `crtr github watch-pr <pr url>`, and `crtr github watch-run <run url>` for one workflow run), use it and skip the watchers below: CI results, reviews, comments, the merge and post-merge CI arrive in your inbox. Otherwise, watching is polling with change detection. Cron cadence bottoms out at 60s, which is the true floor on how fast a failure can reach you; never claim or design for instant notice, and never hold a terminal open to poll faster.
 
 Build one stable, sorted PR-state summary from the provider API or CLI: PR state plus an explicit merge outcome derived from the provider's merge field or timestamp, so a merged PR prints `merged` rather than merely `closed`; whether every check is terminal; whether every check is terminal AND passing, as its own field, so the moment the PR goes green is itself a change; every non-success terminal check; and non-pending review or comment activity with stable identifiers. Treat running or pending checks as pending, never as failures, and never emit an empty conclusion as a failure. Sort every collection so ordering alone cannot produce an event.
 
