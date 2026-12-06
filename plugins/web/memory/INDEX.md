@@ -8,12 +8,11 @@ surfaces:
       - "**/*.tsx"
       - "**/*.jsx"
       - "**/*.css"
-      - "**/*.html"
       - "**/*.vue"
       - "**/*.svelte"
       - "**/*.astro"
       - "**/*.scss"
-    at: content
+    at: preview
 ---
 
 # Web / frontend
