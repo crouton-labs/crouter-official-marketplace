@@ -6,7 +6,7 @@ surfaces:
   - on: command
     match: ["grep *", "rg *", "git grep *"]
     at: preview
-    if:
+    gate:
       cwd:
         imatches: "^(?!/work(/|$))"
       projectFiles: tsconfig.json
