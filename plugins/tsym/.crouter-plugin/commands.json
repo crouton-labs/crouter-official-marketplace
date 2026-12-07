@@ -15,7 +15,7 @@
         "rootEntry": {
           "concept": "what the TypeScript compiler knows about a codebase, exposed for progressive disclosure",
           "description": "forwards verbatim to the external `tsym` binary",
-          "whenToUse": "in a repo with a tsconfig.json, before reading or grepping TypeScript: `outline` a directory or file, `inspect` a symbol's callers and callees, `show`/`type` one declaration. Act on its answers."
+          "whenToUse": "a question is about how TypeScript code is structured or connected, in a repo with a tsconfig.json, before you read or grep that code."
         },
         "summary": "transparent alias for the external `tsym` CLI — every argument forwards verbatim",
         "model": "This branch owns no schema of its own: it execs `tsym` with whatever args follow, inherits stdio, and propagates its exit code. Run `crtr tsym -h` for the real command tree.",

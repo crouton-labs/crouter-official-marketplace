@@ -91,7 +91,7 @@ export const slackBotBranch = {
     concept: 'Slack messages from a bot user — notify a person in a DM, a group DM, or a channel',
     description: 'post Slack messages as a bot user so the people addressed are notified',
     whenToUse:
-      'you must notify a person on Slack. A message sent as them through `crtr integrations` never notifies them; the bot does. Needs SLACK_BOT_TOKEN (`crtr sys env set --name SLACK_BOT_TOKEN`).',
+      'you must notify a person on Slack. A message sent as that person through their own Slack account never notifies them; the bot\'s message does.',
   },
   summary: 'post Slack messages as a bot user — DMs, group DMs, channels, thread replies',
   model:
