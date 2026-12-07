@@ -5,9 +5,6 @@ short-form: "Pause to write one right-sized design, then stop."
 slash: true
 rationale: >-
   A front door that carried method, reporting, and style rules alongside its routing drifted against the guide that owned them. This door only routes; the closing-report contract lives in [[dev/design/guide]] and the style line in [[dev/artifacts]].
-surfaces:
-  - on: boot
-    at: name
 ---
 
 # /dev:design — settle the structure of a change

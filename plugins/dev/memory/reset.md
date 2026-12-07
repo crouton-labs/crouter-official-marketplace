@@ -3,9 +3,6 @@ kind: knowledge
 when-and-why-to-read: When a Grove-backed checkout must return to a ready state without losing work, this knowledge should be read because deterministic cleanup and explicit judgment leave the repository usable without silently destroying a developer's branch or data.
 short-form: Run the repository reset, resolve every parked item safely, and leave the checkout ready.
 slash: true
-surfaces:
-  - on: boot
-    at: name
 ---
 
 # /dev:reset — return this checkout to a ready state
