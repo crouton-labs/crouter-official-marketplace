@@ -4,8 +4,6 @@ when-and-why-to-read: When a branch is ready to become or update a pull request,
 short-form: Prepare an owned branch, rebase it linearly, prove repository CI parity, open a reviewer-facing PR, watch it until ready, and merge only when repository or user policy grants approval.
 slash: true
 surfaces:
-  - on: boot
-    at: name
   - on: memory-read
     match: git/pr-loop
     at: content

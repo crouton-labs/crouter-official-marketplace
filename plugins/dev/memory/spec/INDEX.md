@@ -5,9 +5,6 @@ short-form: "Pause to explore the outcome with the user and write one right-size
 slash: true
 rationale: >-
   A front door that carried method, reporting, and style rules alongside its routing drifted against the guide that owned them. This door only routes; the closing-report contract lives in [[dev/spec/guide]] and the style line in [[dev/artifacts]].
-surfaces:
-  - on: boot
-    at: name
 ---
 
 # /dev:spec — write a specification

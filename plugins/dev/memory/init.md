@@ -4,9 +4,6 @@ when-and-why-to-read: "When reconciling a repository for development work — th
 short-form: "Reconcile the repository memory, Grove contract, profile /dev intent front door, machine registration, and live lifecycle proof."
 slash: true
 rationale: "Unguided initialization produced either no project front door or a monolithic manual, while separate memory and lifecycle setup left repositories half-ready. The generated /dev command then covered only current-stack operation, forcing developers to translate new isolated feature work into Grove and node mechanics themselves."
-surfaces:
-  - on: boot
-    at: name
 ---
 
 # /dev:init — reconcile this repository for development
