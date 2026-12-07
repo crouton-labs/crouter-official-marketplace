@@ -76,7 +76,7 @@ export const githubAssetBranch = {
     concept: 'GitHub pull request and issue attachment uploads for agents',
     description: 'upload a local file through GitHub’s browser attachment flow and print its permanent URL',
     whenToUse:
-      'a local video, image, or other file must be attached to a GitHub pull request or issue. Requires the external Capture CLI (`crtr capture`) and a running CDP browser already signed in to GitHub; this command attaches to that browser and never launches one.',
+      'a local video, image, or other file must be attached to a GitHub pull request or issue.',
   },
   summary: 'GitHub attachment uploads through an existing signed-in browser',
   model:

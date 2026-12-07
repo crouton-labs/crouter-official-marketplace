@@ -103,7 +103,7 @@ export function buildDevCommandManifest() {
           rootEntry: {
             concept: "the current repository's own development CLI — lifecycle commands and Grove instances",
             description: "renders repository commands generated from its declared development tree",
-            whenToUse: "you are working inside a repository and need its declared development services or operational surfaces. Repository commands appear after its generated `.crouter/commands/dev.json` is committed; use `crtr dev grove …` for Grove itself.",
+            whenToUse: "you are working inside a repository and need the development services or operational commands it declares.",
           },
           summary: "repository development commands plus direct access to Grove's full instance surface",
           model: "This native branch contains the repository commands declared in its generated fragment, so crtr owns their help, parsing, validation, and output. The plugin-owned `grove` child remains a raw forwarding branch to Grove's full current surface: declarative apply and configuration drift, labels and selectors, the warm pool with claim and release, rollout and rollback, and pending-operation recovery. Read `grove <verb> -h` for grammar rather than trusting this discovery pointer. Bare-shell `dev` keeps its existing dispatcher behavior.",

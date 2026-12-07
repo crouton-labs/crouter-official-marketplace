@@ -11,7 +11,7 @@
         "rootEntry": {
           "concept": "GitHub pull request and issue attachment uploads for agents",
           "description": "upload a local file through GitHub’s browser attachment flow and print its permanent URL",
-          "whenToUse": "a local video, image, or other file must be attached to a GitHub pull request or issue. Requires the external Capture CLI (`crtr capture`) and a running CDP browser already signed in to GitHub; this command attaches to that browser and never launches one."
+          "whenToUse": "a local video, image, or other file must be attached to a GitHub pull request or issue."
         },
         "summary": "GitHub attachment uploads through an existing signed-in browser",
         "model": "`attach` validates and reads one local file, uses the CDP endpoint named by `--port`, or else lists CDP endpoints with an existing GitHub tab, opens a GitHub page in each candidate browser, and checks `meta[name=user-login]` there to find the signed-in session. It then opens or reuses the requested pull request or issue and runs GitHub’s attachment upload flow in that page. It prints the permanent attachment URL but does not change the body.",
