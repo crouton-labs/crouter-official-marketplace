@@ -57,6 +57,7 @@ To make something look great end to end, run [[web/design]]: it walks the steps 
 - [[web/copy/cta]] — choosing and writing one call to action, its mechanism, testing and accessibility.
 - [[web/copy/technical-articles]] — developer articles: thesis, structures, titles, hooks, drafting.
 - [[web/copy/plain-technical-english]] — ASD-STE100 Simplified Technical English rules.
+- [[web/copy/data-handling-text]] — text about what a consumer app reads or keeps.
 
 ## Video
 
