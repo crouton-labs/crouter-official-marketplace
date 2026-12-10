@@ -37,6 +37,7 @@ Run these steps in order. Read each named document when you reach its step, not 
 - Controls and states: [[web/frontend/states-and-interactions]]. Motion: [[web/frontend/motion]] (scroll-linked only via [[web/frontend/scroll-animation]]; texture only via [[web/frontend/texture]]).
 - Charts: [[web/frontend/data-viz]]. Widths: [[web/frontend/responsive]]. Access: [[web/frontend/accessibility]].
 - Words on the page: [[web/copy/voice]], [[web/copy/hooks-and-titles]], [[web/copy/cta]].
+- Before polishing, reviewing, or building more screens or variants of the same kind, show the person one rough example and get their word on the direction: [[web/frontend/first-look]].
 
 ## 5. Polish
 

@@ -77,6 +77,7 @@ To make something look great end to end, run [[web/design]]: it walks the steps 
 ## Prototyping
 
 - [[web/frontend/mockups]] — self-contained HTML design-review documents for comparing options and states before real code.
+- [[web/frontend/first-look]] — show one rough example and get the direction accepted before breadth, review or polish.
 
 ## Debugging
 
