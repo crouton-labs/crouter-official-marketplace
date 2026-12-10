@@ -9,6 +9,8 @@ Build self-contained HTML design review documents. One `.html` file, no dependen
 
 ## Before You Start
 
+Build one screen or one variant first and show it before building the rest: [[web/frontend/first-look]].
+
 ### Read the Real Theme
 
 Extract actual CSS variables from the project's theme file (`globals.css`, `tailwind.config.*`, etc.). Map them into the mockup's `:root` block. Don't guess colors, don't use generic grays when the project has a real palette. Include brand/accent colors — even if used sparingly, they make the mockup feel like the real product.
