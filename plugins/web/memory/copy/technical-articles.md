@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are writing a technical blog post or article for developers (a bug hunt, migration story, architecture walkthrough, tutorial, benchmark or explainer), this knowledge should be read because most technical articles fail on structure (buried lede, mixed content types, kitchen-sink scope, restating conclusions), not on the idea.
+when-and-why-to-read: "When planning or editing a technical article, blog post or write-up for developers, read this because articles fail in predictable ways before the first sentence."
 short-form: "Technical articles: a single thesis and content type before drafting; Evans's and Shapiro's idea filters; developer title constraints; hook-stakes-promise intro answering three objections; one idea per section, show then tell, snippets under 20 lines; conclusions that add implication, open question or CTA; eight content-type templates with word allocations, Diataxis, structural anti-patterns and transitions."
 rationale: >-
   Adapted from samber's technical-article-writer skill (github.com/samber/cc-skills, MIT); the interview workflow, skill delegation and image-prompt phase were dropped. This document owns article structure. Hooks and titles live in [[web/copy/hooks-and-titles]]; end-of-article CTAs in [[web/copy/cta]]; AI tells in [[web/copy/ai-writing-tells]]; reference docs for non-native readers in [[web/copy/plain-technical-english]].

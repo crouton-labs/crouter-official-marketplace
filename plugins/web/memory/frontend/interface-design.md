@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are designing dashboards, admin panels, apps, tools, or other interactive products rather than marketing pages, this knowledge should be read because establishing a coherent interface direction before implementation produces intentional, usable systems instead of a generic collection of components.
+when-and-why-to-read: "When designing a dashboard, admin panel, settings screen or SaaS app interface (not a marketing page), read this because defaults make every app look the same and get sent back."
 short-form: Interface design — dashboards, admin panels, apps, tools, and interactive products, including what a SaaS app and a settings/admin surface each optimize for. NOT for marketing design (landing pages, marketing sites, campaigns).
 rationale: >-
   The SaaS application and settings/admin sections are adapted from samber's frontend-design-deslop artifact-types reference (github.com/samber/cc-skills, MIT). Dashboards and charts: [[web/frontend/data-viz]]; usability heuristics: [[web/frontend/ux-principles]].

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you plan a short video (product demo, launch, changelog, testimonial reel, logo sting) before building any scene, this knowledge should be read because a video built without a beat-by-beat storyboard and frame budget runs long, holds text too briefly to read, or misses its target length.
+when-and-why-to-read: "When writing a video storyboard or timing table (beats, holds, transitions, frame counts), read this because the numbers must fit or the render breaks."
 short-form: "Video storyboard: the table format (beat, content, motion length, hold, sequence, transition), the frame-budget rules (hold ≥ 4 frames per character and ≥ 30 frames, sequences overlap by the transition, planned total within ±10% of target), the rules for picks, and the planning procedure."
 rationale: >-
   Adapted from remocn (github.com/remocn/remocn, MIT): skills/video/references/storyboard.md, agents/video-director.md and skills/video/SKILL.md, with the remocn component catalog and Remotion install steps removed. This document owns planning a video; the beat structures and quality bar live in [[web/video/anatomy]], and checking the render in [[web/video/scene-review]].

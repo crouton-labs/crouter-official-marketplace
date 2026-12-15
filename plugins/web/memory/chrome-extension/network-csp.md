@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When an extension makes HTTP requests, modifies headers or needs DOM APIs in the background, this knowledge should be read because fetches from a content script are bound by the page CSP and CORS, and webRequest blocking is gone in MV3.
+when-and-why-to-read: "When a Chrome extension request fails from CORS or a page's CSP, or must modify headers, read this because the right approach depends on which context makes the call."
 short-form: "Extension networking: CORS vs CSP, where fetch works, the service-worker relay pattern, declarativeNetRequest, offscreen documents."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/network-csp.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -22,20 +22,6 @@ rationale: >-
 
 These are different mechanisms, often confused.
 
-**CORS** (Cross-Origin Resource Sharing): server-side. Controls which origins can READ responses. A server at api.com decides whether your extension origin can receive data.
-
-- Content scripts follow the page's CORS rules (since Chrome 73)
-- Service worker with host_permissions bypasses CORS for declared origins
-- Popup/options pages (extension origin) also need host_permissions
-
-**CSP** (Content Security Policy): page-side. Controls which resources a page can LOAD or CONNECT to. A page with `connect-src 'self'` blocks ALL fetch() from content scripts to external URLs, even your own API.
-
-- Content scripts are bound by the page's `connect-src` directive
-- Service worker is NOT subject to any page's CSP
-- Extension pages have their own CSP (configured in manifest)
-
-**The practical consequence**: a content script on a page with strict CSP cannot fetch your API directly. You MUST relay through the service worker.
-
 ## 2. Where fetch() works freely
 
 | Context | Subject to page CSP? | Subject to CORS? | Needs host_permissions? |
@@ -47,8 +33,6 @@ These are different mechanisms, often confused.
 | Offscreen document | No (extension origin) | No (with host_permissions) | Yes |
 
 ## 3. The relay pattern (CSP bypass)
-
-The standard, officially recommended approach. Content script sends a request to the service worker, which performs the fetch and returns the result.
 
 ### Basic relay
 

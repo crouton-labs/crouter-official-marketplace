@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: "When you are adding or reviewing any animation or transition — a press, hover, menu, dialog, list change, page entrance, icon swap or loop — this knowledge should be read because motion without a job, a guessed duration, the browser's default ease, `transition: all`, a keyframe on an interruptible control or a missing reduced-motion path is what makes an interface feel dead, laggy or generated."
+when-and-why-to-read: "When adding or reviewing animation, transitions, easing or micro-interactions in a UI, read this because unplanned motion distracts, drags performance and ignores reduced-motion users."
 short-form: "Motion: every movement has one of five functions (feedback, causality, orientation, value change, signs of life); a motion language from the product's concept; page defaults (at most three kinds of motion, transform and opacity, 120/220/420ms, exits at 60–75%, one reveal); duration roles and scaling rules; authored easing curves and springs; transitions for interactive state, keyframes for one-shot; one leading movement, origin follows cause, small amplitudes, short stagger; enter, exit, icon-swap and press recipes; a per-event catalogue; performance, will-change, reduced motion and WCAG; motion slop tells; per-platform tools; how to verify motion."
 rationale: >-
   Adapted from better-design's motion reference (github.com/Moddingflow/better-design, MIT), the frontend-design-deslop motion reference (github.com/samber/cc-skills, MIT) and the animations and performance references of make-interfaces-feel-better (github.com/jakubkrehel/make-interfaces-feel-better, MIT), plus the motion section formerly in [[web/frontend/visual-craft]] (from Hallmark, github.com/Nutlope/hallmark, MIT), which sets the page defaults. better-design's interaction-kit files, its probe script and its contract fields are removed. This document owns motion; neighbours own the motion of individual controls and their recipes ([[web/frontend/states-and-interactions]]), scroll-linked animation ([[web/frontend/scroll-animation]]), signature effects ([[web/frontend/texture]]) and the polish review ([[web/frontend/interface-polish]]).
@@ -628,12 +628,6 @@ Jank reads as malfunction.
 
 Never use `transition: all` or Tailwind's `transition-all`. Always specify the exact properties that change. Tailwind's bare `transition` maps to a curated default list of colors, opacity, shadow, and transforms, not to `all`; still prefer naming exactly what changes.
 
-#### Why
-
-- `transition: all` forces the browser to watch every property for changes
-- Causes unexpected transitions on properties you didn't intend to animate (colors, padding, shadows)
-- Prevents browser optimizations
-
 #### CSS Example
 
 ```css
@@ -665,10 +659,6 @@ Never use `transition: all` or Tailwind's `transition-all`. Always specify the e
 `transition-transform` in Tailwind maps to `transition-property: transform, translate, scale, rotate` — it covers all transform-related properties, not just `transform`. Use this when you're only animating transforms. For multiple non-transform properties, use the bracket syntax: `transition-[scale,opacity,filter]`.
 
 ### Use `will-change` Sparingly
-
-`will-change` hints the browser to pre-promote an element to its own GPU compositing layer. Without it, the browser promotes the element only when the animation starts — that one-time layer promotion can cause a micro-stutter on the first frame.
-
-This particularly helps when an element is changing `scale`, `rotation`, or moving around with `transform`. For other properties, it doesn't help much — the browser can't composite them on the GPU anyway.
 
 #### Rules
 
@@ -705,10 +695,6 @@ This particularly helps when an element is changing `scale`, `rotation`, or movi
 | `top`, `left`, `width`, `height` | No | No |
 | `background`, `border`, `color` | No | No |
 
-#### When to Skip
-
-Modern browsers are already good at optimizing on their own. Only add `will-change` when you notice first-frame stutter — Safari in particular benefits from it. Don't add it preemptively to every animated element; each extra compositing layer costs memory.
-
 ## Accessibility and settings
 
 - **Reduced motion preserves feedback.** Under prefers-reduced-motion, Android Remove animations, iOS Reduce Motion, or disabled Windows animation effects, remove movement, scale, parallax, zoom, and rotation. Use crossfades or instant changes; retain press color/brightness, visible state, and progress.
@@ -718,8 +704,6 @@ Modern browsers are already good at optimizing on their own. Only add `will-chan
 - **WCAG 2.3.3 (AAA):** interaction-triggered animation can be disabled.
 - Important state must remain visible in the final frame and accessible through text, roles, or live regions; animation cannot be its only carrier.
 - Do not move text being read or targets being pressed. Avoid typewriter effects on text that must be read immediately.
-
-Honor `prefers-reduced-motion`. Motion can trigger vestibular discomfort; large movement, parallax, and scaling are the risky kinds, while opacity fades are generally safe.
 
 - The robust pattern inverts the default: define no transition by default and enable motion inside `@media (prefers-reduced-motion: no-preference)`, or, when reduced motion is requested, swap movement for an opacity-only fade rather than removing feedback entirely.
 - Avoid the blunt global override that zeroes all animation durations; it can break JS-driven springs and removes safe fades along with the harmful motion.

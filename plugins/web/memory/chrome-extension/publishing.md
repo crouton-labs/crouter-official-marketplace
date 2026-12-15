@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you submit or update an extension on the Chrome Web Store, this knowledge should be read because missing assets, a missing privacy policy or over-broad permissions get a submission rejected.
+when-and-why-to-read: "When preparing a Chrome extension for the Chrome Web Store, answering a rejection, or shipping an update, read this because rejections cost days per round."
 short-form: "Chrome Web Store publishing: submission checklist, assets, privacy policy, common rejections, updates, enterprise distribution."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/publishing.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -85,12 +85,6 @@ Host it on a publicly accessible URL (your website, GitHub page, Notion page).
 
 **Fix**:
 
-- Remove every permission not actively used in code
-- Replace `<all_urls>` with specific domains
-- Replace `tabs` with `activeTab` if you only need the current tab
-- Move non-essential permissions to `optional_permissions`
-- Add justification in the "Permission justification" field
-
 ### Missing or inadequate privacy policy (~29%)
 
 **Problem**: no privacy policy, or policy doesn't match actual data practices.
@@ -130,14 +124,6 @@ Host it on a publicly accessible URL (your website, GitHub page, Notion page).
 **Fix**: describe your extension's actual features. Don't mention competitors by name in the description.
 
 ## 5. Update process
-
-### Publishing an update
-
-1. Increment `version` in manifest.json (must be higher than current CWS version)
-2. Create a new zip of the extension
-3. Upload to CWS dashboard (same listing)
-4. Fill in changelog (optional but recommended)
-5. Submit for review
 
 ### Auto-update timeline
 

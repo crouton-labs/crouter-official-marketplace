@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When the user wants to visualize a UI concept, compare design options, or prototype a feature before implementing it in the real codebase, this knowledge should be read because testing concepts in a project-faithful interactive artifact exposes UX tradeoffs early and avoids expensive implementation churn.
+when-and-why-to-read: "When asked for an HTML mockup, prototype or UX exploration of a screen before real code exists, read this because a mockup off the project's real theme misleads review."
 short-form: Build a self-contained interactive HTML mockup that matches the project's actual theme, for UX exploration and design review before any real code.
 ---
 # Frontend mockups

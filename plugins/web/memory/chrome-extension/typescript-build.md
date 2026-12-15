@@ -300,10 +300,6 @@ declare namespace chrome.sidePanel {
 
 The bundler should tree-shake unused imports per entry point. But be aware:
 
-- Service worker: no DOM APIs (`document`, `window`, `HTMLElement`)
-- Content script: has DOM but limited chrome.\* APIs
-- Popup/options: full DOM + full chrome.\* APIs
-
 ```typescript
 // shared/utils.ts
 // Safe for all contexts (no DOM, no chrome.* specifics)

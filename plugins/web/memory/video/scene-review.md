@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a video composition builds and typechecks and you are about to hand it over, this knowledge should be read because the agent that wrote the code never saw a frame, and clipped text, unreadable holds, blank frames and jumps between beats only show up in rendered stills.
+when-and-why-to-read: "When checking rendered video scenes or beats for clipping, legibility, empty frames or jumps, read this because such flaws show only in rendered stills."
 short-form: "Video scene review: render three stills per beat (entry at start + 2, settled at start + own length, end of hold at start + sequence − 2), look at each, check clipping, legibility (body text ≥ ~28px at 1280×720), empty frames, jumps between beats and the quality bar; report one finding per visible defect, worst first; stop after two review rounds."
 rationale: >-
   Adapted from remocn (github.com/remocn/remocn, MIT): agents/scene-reviewer.md and step 5 of skills/video/SKILL.md, with the Remotion render commands made generic. This document owns checking a rendered video; the storyboard it checks against lives in [[web/video/storyboard]], and the quality bar in [[web/video/anatomy]].

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When code in one extension context must talk to another, this knowledge should be read because the async return-true trap and port/tab-id mistakes cause dropped responses and "Could not establish connection" errors.
+when-and-why-to-read: "When code in a Chrome extension must send messages between popup, service worker, content scripts or web pages, or a sendMessage reply never arrives, read this because the failures are silent."
 short-form: "Extension messaging: sendMessage, the async handler trap, ports, service worker to content script, typed protocols and an RPC layer, error handling."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/messaging-rpc.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -138,8 +138,6 @@ async function sendMessage<T>(message: any): Promise<T> {
 
 ## 3. Port-based long-lived connections
 
-For ongoing bidirectional communication: streaming data, real-time updates, progress reporting. Ports keep the service worker alive as long as messages are being sent.
-
 ```typescript
 // === Content script: open connection ===
 const port = chrome.runtime.connect({ name: "data-stream" });
@@ -250,8 +248,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 ```
 
 ## 5. Full three-layer bridge: page ↔ content script ↔ service worker
-
-This pattern enables web page JavaScript (with no chrome.\* API access) to communicate with the extension's service worker through the content script as a relay.
 
 ```
 ┌─────────────────┐  window.postMessage  ┌──────────────────┐  chrome.runtime  ┌─────────────────┐

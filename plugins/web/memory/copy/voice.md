@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are defining or applying a voice, tone or prose style guide for a product, brand or publication, or editing copy to sound like one consistent writer, this knowledge should be read because "friendly but professional" attributes, word bans with no replacement and uniform sentence lengths produce bland copy that drifts between writers and reads as generated.
+when-and-why-to-read: "When defining or applying a brand's or person's voice and prose style, or making writing sound consistent, read this because unspecified voice drifts into bland generic prose."
 short-form: "Voice and prose style: 3-5 'X but never Y' voice attributes with do/don't and real anti-examples; NN/g four dimensions, archetypes, BrandSort; five prose layers with numbers (15-20 word mean, σ ≥ 6, ≤ 10% sentences over 25 words, breath point every 3-5 sentences, max 2 subordinate clauses, 2-5 sentence paragraphs); psychic distance; voice markers; punctuation and formatting policy; banned-term table with replacements; person, contractions, reading age, numerals; inclusive language; localisation; adversarial reading."
 rationale: >-
   Adapted from samber's copywriting-tone-of-voice-creator and copywriting-prose-creator skills (github.com/samber/cc-skills, MIT): voice-attributes and lexicon-mechanics from the first, five-layers and the adversarial-reading section of audit-tools from the second. Where both covered a topic (active/passive, sentence length, punctuation, capitalisation) one version was kept. The PROSE.md/TONE.md generator workflows, brand atlases, channel and category playbooks, tool setup and French material were dropped. This document owns voice and prose style. AI tells live in [[web/copy/ai-writing-tells]]; hooks in [[web/copy/hooks-and-titles]]; landing-page copy in [[web/frontend/marketing-pages]].
@@ -291,11 +291,6 @@ Enforced in lists, headings, tricolons. Parallel structures must share grammatic
 #### 2.7 Paragraph architecture
 
 Codify one or two house structures. Defaults:
-
-- **TES**: Topic sentence + 2–3 evidence sentences + implication
-- **PEEL**: Point, Evidence, Explanation, Link
-- **PAS**: Problem, Agitation, Solution (newsletters, email)
-- **Inverted pyramid**: most important first (newsletters, news)
 
 ### 3. Rhythm
 
@@ -611,13 +606,6 @@ In-product UI generally bans emoji except in marketing-adjacent surfaces (onboar
 **Yin's principle:** _"To write consciously is to be aware of and compassionate toward the actual people who determine not only the success but also the meaning of any work."_
 
 **Decisions to document per locale:**
-
-- **Gendered language:** default to avoidance; use singular "they" when gender is unknown. Mailchimp: _"Avoid gendered language and use the singular 'they.' When writing about a person, use their preferred pronouns; if you don't know those, just use their name."_
-- **Disability / ability:** person-first ("person with diabetes") vs identity-first ("autistic person"). Defer to the community's expressed preference where it exists.
-- **Race, ethnicity, nationality:** specific over abstract; capitalisation per community preference (e.g. "Black" capitalised in US convention).
-- **Age:** avoid "elderly"; prefer "older adult" or specific age range.
-- **Class, education, geography:** avoid sneering shorthand ("flyover country", "uneducated voters", "low-skilled workers").
-- **Neurodiversity:** community-led terminology; defer to current consensus.
 
 ## Localisation
 

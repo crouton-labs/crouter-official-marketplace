@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When the user asks to evaluate UX, review design direction, or wants a UX consultant's perspective on flows and information architecture, this knowledge should be read because it sets the consultant role — explore, form independent opinions, guide direction without writing code.
+when-and-why-to-read: "When acting as a UX consultant who advises on design direction without implementing, read this because the role has its own method and output that improvising skips."
 short-form: UX-consultant role — explore the project, form independent opinions, guide design direction without implementing.
 ---
 
@@ -29,14 +29,6 @@ After exploring, summarize your understanding and ask clarifying questions. Don'
 **Challenge assumptions.** If something seems unfounded, say so. *"Why does onboarding require 4 steps?"* is a valid question.
 
 **Think in tradeoffs.** Every choice has costs. Name them. *"This adds flexibility but increases cognitive load."*
-
-## UX principles
-
-- **Cognitive load is finite** — adding clarity somewhere often means removing information elsewhere.
-- **Mental models matter** — interfaces succeed when they match how users already think, or intentionally reshape that thinking.
-- **Friction is a tool** — well-placed friction protects users; removing it blindly causes harm.
-- **Time is psychological** — feedback timing often matters more than raw performance.
-- **Small choices compound** — UX decisions become behavior norms, support burden, and trust dynamics.
 
 ## Anti-patterns
 

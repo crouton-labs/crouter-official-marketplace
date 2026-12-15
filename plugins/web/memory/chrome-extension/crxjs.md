@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you build an extension with Vite and want hot reload (CRXJS, @crxjs/vite-plugin), this knowledge should be read because CRXJS has framework-specific config, its own manifest typing and known HMR issues.
+when-and-why-to-read: "When setting up or fixing a Chrome extension built with Vite and CRXJS (config, HMR, defineManifest, build), read this because its config quirks are not obvious from the Vite docs."
 short-form: "CRXJS (Vite plugin): quick start, per-framework config, defineManifest, HMR behaviour by context, dynamic content-script imports, options, dev and production build, known issues, alternatives, project structure."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill crxjs. Architecture and routing live in [[web/chrome-extension/overview]].

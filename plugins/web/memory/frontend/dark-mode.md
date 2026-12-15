@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a page or app must ship both a light and a dark mode, or you are adding a dark mode to an existing colour system, this knowledge should be read because an inverted or grey-flipped dark mode glares, loses its hierarchy, fails contrast and flashes the wrong mode on load.
+when-and-why-to-read: "When adding, fixing or reviewing a dark theme or light/dark toggle for a page or app, read this because a dark theme done without it gets redone."
 short-form: "Dark mode: a second designed rendering of the same semantic tokens, never an inversion. Re-derive each colour from its light value (background L 12–18%, text L 92–96%, raised surfaces lighter, accent less saturated and lighter), keep every hue, hold the same contrast targets, elevation by lightness not shadow, borders lighter than the surface, a white ring for shadow-as-border and image outlines, toggle with no flash and no colour transition; tells."
 rationale: >-
   Adapted from Hallmark's dark-mode reference (github.com/Nutlope/hallmark, MIT), with theming through semantic tokens, the elevation ramp, borders and icons, mode switching and the tells from samber's frontend-design-deslop dark-mode reference (github.com/samber/cc-skills, MIT), and the dark shadow ring and image outline from make-interfaces-feel-better's surfaces reference (github.com/jakubkrehel/make-interfaces-feel-better, MIT). Where deslop's numbers differed (background L 8–12%, accent opacity overlays) Hallmark's table was kept. Colour layers, accent use and the contrast numbers live in [[web/frontend/color]]; the token layers in [[web/frontend/design-tokens]]; chart colours in dark mode in [[web/frontend/data-viz]]; grain on a dark background in [[web/frontend/texture]]. This document owns deriving a dark theme from a light one.
@@ -51,8 +51,6 @@ Keep the light tokens as they are, then add exactly two blocks that override onl
 ```
 
 The explicit `[data-mode]` choice always wins, because the media block only applies when no mode attribute is set. `color-scheme: light dark` makes form controls and scrollbars follow the mode.
-
-The toggle is one button that sets `document.documentElement.dataset.mode` and saves the choice to `localStorage`. Read the saved choice in a short inline script in `<head>`, before the page paints, so the page never flashes the wrong mode:
 
 ```html
 <script>

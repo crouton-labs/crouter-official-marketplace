@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a built interface "feels off" or you are reviewing frontend code for polish — radii, alignment, shadows, numbers, text wrapping, icons, press and enter/exit motion — this knowledge should be read because these small details compound, and a review that does not walk every state, slow the motion down and report findings with location, before, after and severity misses them or buries them.
+when-and-why-to-read: "When finishing a UI and refining its details (radii, shadows, animation feel, text rendering), read this because small details separate a rough interface from a polished one."
 short-form: "Interface polish: work in the project's own styling system; replay motion at 10% and walk every state; 19 principles (concentric radius, optical alignment, shadows for elevation, interruptible transitions, split-and-stagger entrances, subtle exits, exact icon-swap values, font smoothing, tabular numbers, text-wrap, image outlines, scale 0.96 on press, skip load animation, no transition: all, sparing will-change, 44/40px hit areas, icon stroke matches text, one currentColor SVG, motion restraint); a common-mistakes table; a review format with quick/full modes, coverage table, severity-rated findings, rejected candidates, verification and verdict."
 rationale: >-
   Adapted from the make-interfaces-feel-better skill (github.com/jakubkrehel/make-interfaces-feel-better, MIT); its reference files are linked to the documents that now own each topic. This document owns the polish checklist and the polish review format; the details behind each principle live in [[web/frontend/motion]] (animation, performance), [[web/frontend/typography]] (type), [[web/frontend/visual-craft]] (surfaces), [[web/frontend/iconography]] (icons) and [[web/frontend/states-and-interactions]] (hit targets, states).
@@ -17,7 +17,6 @@ surfaces:
 ---
 
 # Interface polish
-
 
 Great interfaces rarely come from a single thing. It's usually a collection of small details that compound into a great experience. Apply these principles when building or reviewing UI code. Before suggesting or writing a fix, identify the project's existing styling system and express the change in that system: Tailwind in a Tailwind project, plain CSS in a CSS project, or the established CSS-in-JS approach. Never introduce a second styling system just to apply a polish fix.
 
@@ -82,10 +81,6 @@ Add a subtle `1px` outline with low opacity to images for consistent depth. The 
 ### 12. Scale on Press
 
 A subtle `scale(0.96)` on click gives buttons tactile feedback. Always use `0.96`. Never use a value smaller than `0.95` — anything below feels exaggerated. Add a `static` prop to disable it when motion would be distracting.
-
-### 13. Skip Animation on Page Load
-
-Use `initial={false}` on `AnimatePresence` to prevent enter animations on first render. Verify it doesn't break intentional entrance animations.
 
 ### 14. Never Use `transition: all`
 

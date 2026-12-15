@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you write or change an extension manifest.json (fields, icons, versioning), this knowledge should be read because a wrong or MV2-era field fails load or review.
+when-and-why-to-read: "When writing or editing a Chrome extension manifest.json (fields, icons, version, match patterns, CSP), read this because a wrong field fails loading or review."
 short-form: "Manifest V3 reference: required fields, every manifest field, icons, versioning."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/manifest-v3.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -190,8 +190,6 @@ Provide at least 16, 48, and 128px PNG icons. Chrome uses them in different cont
 | 128px | Chrome Web Store, installation dialog |
 
 SVG is NOT supported in manifest icon fields. Use PNG with transparency.
-
-For the action icon specifically, provide 16 and 32 (or 19 and 38 for exact toolbar sizing). Chrome auto-scales, but crisp icons at native sizes look best.
 
 ## 4. Versioning
 

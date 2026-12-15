@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When the user asks to design a website or product UI, or wants a design system / design-document.html generated, this knowledge should be read because it runs an interactive workflow that gathers requirements, explores preferences, and produces a comprehensive design document with component examples.
+when-and-why-to-read: "When starting a new website or product design from vague requirements and asking the person what they want, read this because skipping the structured questions yields a design they reject."
 short-form: Interactive product-design workflow — gather requirements, commit to words (adjectives, essence, sliders, personality-to-token table), explore preferences, decide constants vs variables, generate a design document with components.
 rationale: >-
   The discovery sections (protocol, commit to words, question bank, sliders, personality-to-token translation, questions by artifact type, system governance, reference transposition) are adapted from frontend-design-deslop by samber (github.com/samber/cc-skills, MIT) references/discovery.md and SKILL.md Phase 0, wording kept, with its question-tool wording replaced by `crtr human send --inbox`. The product-experience interview (how a product should feel) lives in [[design-discovery/product-design-interview]]; the visual-direction process in [[web/frontend/art-direction]] and [[web/frontend/anti-default-direction]]; named looks in [[web/frontend/style-presets]].

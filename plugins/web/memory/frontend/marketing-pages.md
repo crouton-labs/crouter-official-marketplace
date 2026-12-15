@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are building or rewriting a landing page, a marketing site, a product homepage, or any page whose job is to make a visitor take one action, this knowledge should be read because a page built from the default hero, features, call-to-action band and email sign-up reads as generated, and real sites in each category are built around what the visitor came to do and are laid out on a grid at sizes a template never reaches.
+when-and-why-to-read: "When designing or building a landing page, pricing page, hero, nav or footer, read this because layout, sizes and spacing chosen by default come out generic and off-job."
 short-form: "Marketing pages: name the visitor's job and build the sections its category uses; one capped 12-column container; section heads at 52px and hero heads at 84px at 1440; 120–176px between sections; every section holds something big; pick from 17 section compositions and 8 hero layouts; order sections by the argument, end on the job; decide the nav and footer; few specific words; scroll and squint before shipping; what a landing page (by positioning) and a pricing page optimize for."
 rationale: >-
   Adapted from Hallmark's anatomy, layout and copy references (github.com/Nutlope/hallmark, MIT), with its scaffold tokens, gate numbers, stamp and log removed. The visual direction and the no-invented-facts rule live in [[web/frontend/visual-design]]; the named whole-page structures in [[web/frontend/page-shapes]]; pictures in [[web/frontend/imagery]]; type, colour, the spacing scale, separators, radii and motion values in [[web/frontend/visual-craft]]; small-screen behaviour in [[web/frontend/responsive]]; the tells checklist in [[web/frontend/ai-tells]]. This document owns what a page contains, in what order, how it is laid out on the grid, and what it says. The per-artifact-type sections (what each type optimizes for, layout grammar, density, aesthetic range, anti-patterns) are adapted from samber's frontend-design-deslop artifact-types reference (github.com/samber/cc-skills, MIT).
@@ -57,12 +57,6 @@ Positioning variants (these are different design systems):
 **Inspiration:** Stripe and Linear (technical, product-as-hero, restrained), Vercel (developer landing, blueprint grid, build-log motion), Apple and BMW (premium, full-bleed product), Mercury and Ramp (fintech, disciplined and bold), Anthropic and OpenAI (calm, editorial-leaning AI positioning), Awwwards and Godly entries (creative, design-forward).
 
 ### Pricing page
-
-- **Optimizes for:** a confident plan choice — a conversion artifact distinct enough from the landing page to design on its own.
-- **Layout grammar:** a comparable set of tiers (typically 2 to 4), one recommended plan visually emphasized, a feature comparison that is scannable (not an undifferentiated matrix), clear price and billing cadence with a monthly/annual toggle, an FAQ addressing the real objections, and a single primary CTA per tier. Enterprise as a contact tier.
-- **Density:** medium — comparison-heavy but must stay scannable.
-- **Aesthetic range:** matches the product; restraint and clarity beat decoration here because the user is comparing, not browsing.
-- **Anti-patterns:** too many tiers; a giant feature matrix with no hierarchy; hidden total cost; manufactured urgency; no recommended default (Hick's law, see [[web/frontend/ux-principles]]); ambiguous billing.
 
 **Inspiration:** Linear, Vercel, and Stripe pricing (clear tiers, honest comparison), Notion and Figma (per-seat clarity). Inspiration only.
 

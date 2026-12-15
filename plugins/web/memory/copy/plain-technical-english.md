@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are writing procedures, reference docs, warnings or any technical text that non-native English readers or machine translation will read, or when a document must follow ASD-STE100 Simplified Technical English, this knowledge should be read because compliant-looking short sentences still break the word limits, banned verb forms and one-term-per-concept rules silently.
+when-and-why-to-read: "When writing or rewriting procedures, manuals, docs or UI text that non-native or non-expert readers must follow exactly, read this because ordinary phrasing is ambiguous to them."
 short-form: "ASD-STE100 Simplified Technical English: classify text as procedural, descriptive, safety or note first; approved words, technical nouns and verbs, one term per concept; multi-word nouns ≤ 3 words; only simple tenses, no -ing verbs, active voice in procedures; ≤ 20 words per procedural sentence, ≤ 25 descriptive, ≤ 6 sentences per paragraph; no semicolons, with word-counting rules; phrasal verbs; GR-1–GR-8; a starter word-swap lexicon; a self-audit process."
 rationale: >-
   Adapted from samber's humanizer-en-asd-ste100 skill (github.com/samber/cc-skills, MIT), which summarises ASD-STE100 Issue 9 (copyright ASD; free at asd-ste100.org; not endorsed by ASD). The skill's de-slop passes live in [[web/copy/ai-writing-tells]]; its modes and output format were dropped. This document owns STE rules. Article-style technical writing lives in [[web/copy/technical-articles]].

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you inject code into web pages from an extension, this knowledge should be read because isolated vs main world, injection timing, SPA navigation and orphaned scripts after an update each break injection in a different way.
+when-and-why-to-read: "When writing or debugging a Chrome extension content script (injection, run_at, main vs isolated world, SPA pages, broken after extension update), read this because the failure modes are silent."
 short-form: "Content scripts: isolated vs main world, static and dynamic injection, run_at timing, SPA handling, orphaning after updates."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/content-scripts.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -20,8 +20,6 @@ rationale: >-
 8. Communication between worlds
 
 ## 1. Isolated world vs main world
-
-Content scripts default to the **isolated world**: a separate JavaScript execution environment that shares the page's DOM but not its JavaScript objects.
 
 | Capability                                | Isolated world | Main world |
 | ----------------------------------------- | -------------- | ---------- |
@@ -69,8 +67,6 @@ Content scripts default to the **isolated world**: a separate JavaScript executi
 Scripts in `js` array execute in order. CSS in `css` array is injected before any DOM.
 
 ## 3. Dynamic/programmatic injection
-
-Use `chrome.scripting` (requires `"scripting"` permission) for on-demand injection. This is preferred over static when injection depends on user action or runtime conditions.
 
 ### Execute a function
 
@@ -171,8 +167,6 @@ await chrome.scripting.removeCSS({
   observer.observe(document.documentElement, { childList: true });
   ```
 
-- Script injection at document_start with `world: "MAIN"` runs before ANY page scripts, making it ideal for API interception:
-
   ```javascript
   // main-world-early.js (run_at: document_start, world: MAIN)
   const originalFetch = window.fetch;
@@ -183,8 +177,6 @@ await chrome.scripting.removeCSS({
   ```
 
 ## 5. SPA navigation handling
-
-Single-page applications (YouTube, Gmail, Twitter) use History API for navigation. Content scripts only inject on **full page loads**, not SPA navigations.
 
 ### Detection from service worker
 
@@ -407,8 +399,6 @@ document.head.appendChild(link);
 Requires the CSS file to be listed in `web_accessible_resources`.
 
 ## 8. Communication between worlds
-
-Content scripts in isolated world and main world scripts on the same page communicate through the shared DOM via `window.postMessage` or custom DOM events.
 
 ### window.postMessage (bidirectional)
 

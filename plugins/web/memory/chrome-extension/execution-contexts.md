@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you need to know exactly what one extension context can and cannot do, or which messaging method to use between two contexts, this knowledge should be read because assuming an API, DOM or network ability a context lacks leads to designs that cannot work.
+when-and-why-to-read: "When asked what each Chrome extension context (service worker, popup, side panel, content script, offscreen) can and cannot do, or where code runs, read this because the limits are hard."
 short-form: "Per-context capability cards (service worker, popup, side panel, content script, main world, offscreen) and the full communication flow diagrams and methods matrix."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/execution-contexts.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -110,8 +110,6 @@ All extension UI pages share the same origin and use the same API to reach the s
   │                       │  Message()     │                      │
   └──────────────────────┘                └─────────────────────┘
 ```
-
-The SW **must know the tabId** to push messages to a content script. It does not know which tabs have content scripts unless it tracks them (via `chrome.tabs.query` or by content scripts registering on load).
 
 ### Three-layer bridge: web page to extension
 

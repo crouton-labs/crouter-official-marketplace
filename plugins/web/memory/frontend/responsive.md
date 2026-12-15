@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are building or checking a page or app layout that must work from a phone to a wide desktop, this knowledge should be read because a layout checked only at one width ships with sideways scrolling, wrapped buttons, cramped spacing and content a phone never gets.
+when-and-why-to-read: "When making a page work on phones, tablets and wide screens, or fixing overflow, breakpoints or small-screen layout, read this because ad hoc fixes break other widths."
 short-form: "Responsive: render cleanly from 320 to 1920px; two rem breakpoints (60rem, 40rem) with fixed spacing step-downs; clamp() for sizes, media queries for layouts, capability queries for hover and touch; overflow-x clip; clickable text never wraps; dvh not vh; tables, images and languages on small screens; mobile-first or desktop-first by audience; wrap, stack, scroll or collapse per component; reflow, resize and text-spacing checks."
 rationale: >-
   Adapted from Hallmark's responsive reference and the responsive line of its craft reference (github.com/Nutlope/hallmark, MIT), with the responsive section of better-design's web-quality reference (github.com/Moddingflow/better-design, MIT), and mobile-first versus desktop-first and shrinking large elements faster from samber's frontend-design-deslop layout reference (github.com/samber/cc-skills, MIT). better-design's viewport matrix was dropped for Hallmark's eight widths. Desktop container, columns and section spacing live in [[web/frontend/marketing-pages]]; type sizes, the spacing scale and motion in [[web/frontend/visual-craft]]; hit targets and control sizes in [[web/frontend/states-and-interactions]]. This document owns only how a layout changes with the width of the screen.
@@ -78,8 +78,6 @@ Do not hide content on a phone that a desktop shows. If about 40 words or more a
 - **Languages:** logical properties (`margin-inline-start`, `padding-block`) so the layout flips for right-to-left text; leave room for strings 30 to 40% longer than English; never hard-code date or number formats (use `Intl`).
 
 ## Strategy
-
-Decide mobile-first or desktop-first by audience and primary device. Consumer and content products: mobile-first, design the small screen as the real product. Dense professional tools and dashboards: desktop-first, then decide what to drop or restack for mobile (touch targets at least 24px, ideally 44px; fewer metrics on the go).
 
 Relative sizing does not scale linearly: large elements must shrink faster than small ones on small screens, so a 72px desktop hero might floor at 36px on mobile while 16px body stays 16px.
 

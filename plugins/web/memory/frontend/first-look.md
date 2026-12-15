@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are about to build several screens, pages or variants of one kind, or to review or polish a design the person has not seen, this knowledge should be read because they set direction by looking at one rough example, and work done before that look is often discarded whole.
+when-and-why-to-read: "When about to build a whole feature, page or UI from a brief, read this because breadth built before a direction is accepted gets thrown away."
 short-form: Build one narrow, rough example and get the direction accepted before breadth, independent review or polish; make the experience of the most important parts right first.
 ---
 # Show one rough example before building the rest

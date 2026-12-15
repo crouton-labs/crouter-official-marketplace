@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are choosing, drawing, sizing or placing icons in a page or app, this knowledge should be read because mixed grids and stroke widths, an unmodified default set, icons scaled past their design size and icon-only buttons without a name are quiet but reliable signs of a template.
+when-and-why-to-read: "When choosing, drawing or styling icons and icon sets for a UI, read this because mismatched icons are an obvious mark of a rough interface."
 short-form: "Iconography: one grid and live area; one stroke, cap and join; icon corner radius matches the UI radius; optical balance; pixel alignment; outline default, fill active; design at render size; stroke matched to adjacent text weight; one currentColor SVG recoloured per state; RTL flipping; when Lucide or Heroicons becomes the tell and cheap ways off it; accessible names; tells; icon systems for inspiration."
 rationale: >-
   Adapted from samber's frontend-design-deslop iconography reference (github.com/samber/cc-skills, MIT), with stroke-to-text matching, per-state recolouring, outline/fill, render-size and RTL sections from make-interfaces-feel-better's icons reference (github.com/jakubkrehel/make-interfaces-feel-better, MIT). Deslop's shorter filled-vs-outline section kept only its redraw-per-size point. Neighbours own: optical centering of an icon in a button and icon-plus-label gaps [[web/frontend/visual-craft]]; hit targets [[web/frontend/states-and-interactions]]; WCAG criteria [[web/frontend/accessibility]]; the AI-default tells list [[web/frontend/ai-tells]].
@@ -116,13 +116,6 @@ You rarely need a full custom set to escape the default. Options, cheapest first
 - Commit to one weight and one style rigorously, which alone reads as intentional.
 
 Whatever the choice, normalize stroke and grid across any mixed sources.
-
-## Accessibility
-
-- Icon-only interactive elements (icon buttons) require an explicit text alternative (`aria-label`) so screen readers announce the action.
-- Decorative icons that sit beside a text label should be hidden from assistive tech (`aria-hidden`) to avoid double announcement.
-- Icons that carry meaning on their own (a status indicator) must also encode that meaning in text or shape, never color alone.
-- Ensure icon-bearing targets meet the minimum target size (see [[web/frontend/accessibility]]).
 
 ## Icon system tells
 

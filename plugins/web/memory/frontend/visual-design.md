@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are about to create a distinctive new customer-facing web component, page, or application rather than an internal tool or an extension of an existing design system, this knowledge should be read because a deliberate visual direction avoids generic AI styling and the redesign that follows it.
+when-and-why-to-read: "When starting the visual design of any page or app, before choosing its look, read this because without the process output falls to the model's defaults."
 short-form: "Distinctive frontend design: where the direction comes from (art-direction, anti-default-direction, style-presets), ground in the subject, plan a token system (color/type/layout/signature), self-critique against the AI-default looks in ai-tells, never invent facts, pass the quality checks (which point at visual-craft, responsive, states-and-interactions and design-review), spend boldness in one place, treat copy as design material."
 rationale: >-
   The no-invented-facts rule is adapted from Hallmark (github.com/Nutlope/hallmark, MIT). The list of AI-default looks, the numeric craft rules, and the screenshot review now live in their own documents ([[web/frontend/ai-tells]], [[web/frontend/visual-craft]], [[web/frontend/design-review]]), and the quality checks here point at them so each rule is stated once. Marketing pages have their own document, [[web/frontend/marketing-pages]], because a page that must make a visitor act needs structure and copy rules a component or app does not. The full art-direction process is in [[web/frontend/art-direction]], the procedure for when no look was chosen in [[web/frontend/anti-default-direction]], and named looks in [[web/frontend/style-presets]]; the matching paragraphs below are adapted from frontend-design-deslop by samber (github.com/samber/cc-skills, MIT) SKILL.md.
@@ -90,8 +90,6 @@ Build to these without announcing them. Each one is checkable in the CSS or in a
 - Capture screenshots at a phone width, 1280×800 and 1920 wide, and review them as in [[web/frontend/design-review]], before handing back.
 
 ## More on writing in design
-
-Words appear in a design for one reason: to make it easier to understand, and therefore easier to use. They are design material, not decoration. Bring the same intentionality to copy that you would bring to spacing and color. Before writing anything, ask what the design needs to say, and how it can best be said to help the person navigate the experience.
 
 Write from the end user's side of the screen. Name things by what people control and recognize, never by how the system is built. A person manages notifications, not webhook config. Describe what something does in plain terms rather than selling it. Being specific is always better than being clever.
 

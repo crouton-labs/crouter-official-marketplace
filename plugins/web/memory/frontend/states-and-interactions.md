@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are building or reviewing anything a person clicks, types into, or waits on — buttons, links, form fields, modals, menus, tooltips, toasts, tabs, loading and empty screens — on a marketing page or in an app, this knowledge should be read because a control missing one of its states, a focus ring that shifts the layout, or a form that shows success when nothing was sent is what makes a built page feel broken or generated.
+when-and-why-to-read: "When building or styling buttons, forms, fields, dialogs, menus, toasts or loading, empty and error screens, read this because missing states and wrong behaviour are what users hit first."
 short-form: "Every control has eight states; focus rings are outlines that never move the layout; 44px hit targets; one filled primary per page; fields keep a constant border and a reserved helper line; native dialog, popover and select; undo over confirm; skeletons and one-line empty states; small motion recipes per control; code for a segmented choice, rail, tab switcher, script-free reveal, pausable loop, endpoint-less form and skip link.; plus buttons ranked by importance not meaning, feedback where the action happened, loading indicator by wait time (skeleton, in-control pending, progress, splash), errors and consequences, tables, navigation and command palettes, per-component behaviour contracts, drag and drop from the first version, copy and data, localization, component slop tells."
 rationale: >-
   Adapted from Hallmark's patterns, interaction-and-states and microinteractions references and the controls and inputs rules of its craft reference (github.com/Nutlope/hallmark, MIT), plus the empty-state cases previously in [[web/frontend/mockups]], the frontend-design-deslop components reference (github.com/samber/cc-skills, MIT) and better-design's behavior-and-content reference (github.com/Moddingflow/better-design, MIT). Durations, easings, what may animate, one reveal per page and the motion bans are owned by [[web/frontend/motion]]; colour contrast numbers by [[web/frontend/color]]; scroll-linked animation by [[web/frontend/scroll-animation]]; small-screen behaviour by [[web/frontend/responsive]]; nav and page structure by [[web/frontend/marketing-pages]]; the rule against invented facts by [[web/frontend/visual-design]]. This document owns how every control and stateful screen behaves, on marketing pages and in apps alike.
@@ -222,11 +222,7 @@ Requirements:
 - Follow the product's art direction; keep stage text readable and respect reduced motion.
 - Do not use it for screen navigation, ordinary list loads, ready server-rendered HTML, or short operations that fit local pending/skeleton states.
 
-An OS launch screen (iOS or Android 12+ `SplashScreen`) covers process startup and should be brief. Long data bootstrap belongs in the app's own staged screen, not an extended branding launch screen.
-
 ## Errors and consequences
-
-For invalid input, name the field and correction. In a long form, connect an error summary to the fields and move focus appropriately. Preserve other answers. Do not disable submit in a way that conceals the reason; essential help must not require hovering a disabled control.
 
 Service failure, missing permission, offline state, and an empty response have different causes. Show applicable reasons and real next steps rather than raw exceptions. Retrying preserves request/context and prevents duplicates. Do not promise undo if it cannot work.
 
@@ -243,13 +239,9 @@ For high-consequence actions, use actual reversibility, checking, or review. Nam
 
 ## Navigation and command surfaces
 
-Choose sidebar vs topbar by information architecture depth: sidebar for many sections and nested areas, topbar for shallow IA and marketing. Breadcrumbs for deep hierarchies. For power-user products, a command palette (the cmd-K pattern) is the fastest navigation and action surface; the cmdk library by Paco Coursey is the de facto React implementation.
-
 Make the current location obvious (one accent on the active item, never weight change). Dropdown and menu triggers can open on mousedown rather than click for perceived immediacy. For nested menus, use a prediction cone (a triangular safe zone toward the submenu) so the pointer can travel diagonally without the submenu closing.
 
 ## Tasks and information architecture
-
-Show the user's object, current context, and next step. Use terms from the user's domain. Keep names consistent across search, details, navigation, and feedback. A visible location, predictable Back action, and preserved filters are usually more useful than extra instructions. Do not make users remember data from the previous screen.
 
 One dominant purpose and one primary action per task region are hierarchy heuristics. Independent regions may each have a primary action. Do not hide frequent actions for a cleaner screenshot or add a second CTA to satisfy a template. Apply the copy rules in [[web/frontend/ai-tells]] instead of introducing the page with a paragraph about its controls.
 
@@ -270,8 +262,6 @@ One dominant purpose and one primary action per task region are hierarchy heuris
 | Drag/reorder | Provide a non-drag single-pointer method and a separate keyboard path | Move with buttons/menu without holding the pointer, then repeat with keyboard |
 | File/image upload | Drop zone from the first version, real file-picker button, and paste where appropriate. Show limits before selection; distinguish idle, drag-over, rejection, uploading, done, and error beyond color | Try one/multiple files, wrong type, excessive size, a drop outside the zone, and keyboard selection; the form remains intact |
 | Toast/status | Outcome understandable beyond visual context; suitable status/live region without unnecessary interruption | Status is programmatically available; focus stays put unless needed; critical errors remain until addressed |
-
-Do not give every component the same state matrix. Static text has no pending state, a toggle needs on/off, async search has response races, and an ordinary link does not need an invented success toast.
 
 ## Drag and drop: include it from the start
 
@@ -342,7 +332,6 @@ If the task includes file selection, include drag and drop in its first version 
 Use existing message-level i18n, placeholders/plurals, and locale formatters rather than assembling grammatical fragments. Do not add an i18n library for a button fix or interpolate user data as markup.
 
 Test expanded translations and long data without losing content/actions. Ellipsis is suitable for secondary data only with a way to reveal the complete value, never for a critical error. For supported RTL, use base direction and logical layout; mirror directional semantics, not every number, chart, media control, or brand mark.
-
 
 ## Motion for each control
 
