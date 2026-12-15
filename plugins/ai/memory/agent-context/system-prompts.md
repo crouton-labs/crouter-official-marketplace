@@ -26,8 +26,6 @@ The system prompt is the behavior channel: who the agent is, the constraints tha
 
 ## Why Placement There Works
 
-**Primacy.** Models retrieve best from the beginning and end of context (the "Lost in the Middle" U-curve). The system prompt is always position 0; early user messages drift into the degraded middle as the conversation grows.
-
 **Trained authority.** The hierarchy isn't just positional — providers train explicit instruction precedence (Platform > Developer > User; OpenAI's Instruction Hierarchy work showed 20–30% robustness gains from it). The same sentence carries more authority in the system channel than in a user turn. OpenAI's `developer` role (o1+) gets stronger adherence than legacy `system` on newer models.
 
 **Persistence.** User-turn instructions accumulate and dilute — each new message pushes them further from the generation point. The system prompt stays at position 0 regardless of length. **Practical test: if an instruction must hold reliably at turn 50, it belongs in the system prompt; if it only applies to the current task, the user turn is fine.**

@@ -27,13 +27,6 @@ The economic case requires high-value tasks. Multi-agent token cost runs ~15x hi
 
 ## When Multi-Agent Hurts
 
-Don't use multi-agent for:
-
-- **Sequential tasks with shared reasoning state** — planning, feature design, anything where step N depends on step N-1's reasoning
-- **Simple, well-scoped tasks** — a single agent doesn't need coordination overhead
-- **High file overlap** — agents touching the same files will conflict
-- **Tasks where single-agent already hits ~45%+ accuracy** — above this threshold, adding agents yields diminishing or negative returns [Google Research (2025)](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)
-
 Independent multi-agent systems without orchestrator validation **amplify errors 17.2x**. Centralized systems with orchestrators contain this to 4.4x. [Google Research (2025)](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)
 
 ## Architecture Patterns

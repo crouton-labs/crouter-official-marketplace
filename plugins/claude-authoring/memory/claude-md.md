@@ -58,10 +58,4 @@ Don't repeat parent CLAUDE.md content. Don't explain what's obvious from the dir
 
 For each line, ask: "Would Claude's behavior change if I removed this?" If no, cut it.
 
-Signs of bloat:
-- >300 lines
-- Claude ignores rules despite them being there (context dilution)
-- Generic best practices Claude already knows
-- Duplicated information from parent CLAUDE.md files
-
 When adding content, always propose **pruning alongside additions**. The file should get tighter over time, not longer.

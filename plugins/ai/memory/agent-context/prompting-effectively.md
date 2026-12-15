@@ -127,8 +127,6 @@ The model produces what you describe. "Don't do X" requires the model to represe
 - Tool use: "don't call this tool unnecessarily" → "call this tool when you see X, Y, or Z"
 - Behavioral guidance: "don't be sycophantic" → "open with the answer, not a compliment"
 
-Concrete positive instructions outperform abstract negative ones, especially in long prompts where any single rule's attention weight is diluted by surrounding context. If you find yourself writing a "don't," ask what the corresponding "do" is — that's usually the better instruction.
-
 ## Context & Motivation
 
 Explain *why* an instruction exists. The model generalizes from the reason to cases you didn't enumerate — a bare rule only covers what it literally says.
@@ -226,8 +224,6 @@ Both patterns beat "use the tool when appropriate" because they give the model c
 ## Procedures vs Constraints
 
 Choose the right structure for the guidance you're giving. Neither is inherently better.
-
-**Use procedures when** the order genuinely matters — steps that must happen in sequence, every time, or the outcome breaks. A deployment checklist, a multi-stage data pipeline, a protocol with dependencies between steps. If step 3 can't happen before step 2, that's a procedure.
 
 ```
 1. Run the test suite

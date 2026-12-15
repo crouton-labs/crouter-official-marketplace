@@ -6,8 +6,6 @@ short-form: Evaluation strategies and quality gates for LLM systems — LLM-as-j
 
 # Evaluation and Quality Gates
 
-LLM outputs are probabilistic. The same prompt produces different outputs across runs. Traditional test assertions — exact equality, deterministic return values — break almost immediately. This creates a gap most teams fill with the wrong things: vanity metrics, under-specified judges, and evaluation frameworks bought before the basics work.
-
 This skill covers what actually works, ranked by when to use it, and what to skip.
 
 For implementation patterns and code, see [[ai/output/eval-and-quality-gates-reference]].
@@ -65,14 +63,6 @@ The most common anti-pattern: jumping to LLM-based evaluation before building ba
 
 ## Metrics That Are Theater
 
-These metrics appear in papers and dashboards but don't correlate with what matters:
-
-- **BLEU**: "Poor correlation with human judgements." Bottom of WMT22/WMT23 leaderboards for translation.
-- **ROUGE**: Can't capture factuality or faithfulness.
-- **Perplexity as quality proxy**: Measures model confidence, not output quality. Low perplexity ≠ good output.
-- **Generic vector/n-gram similarity**: For classification tasks, positive and negative instance distributions overlap too much to be useful (Eugene Yan).
-- **Likert scales (1-5)**: Subjective, inconsistent across raters, actionable on neither 3 nor 4.
-
 If someone asks for "BLEU scores" on general text quality, push back.
 
 ## Metrics That Actually Work
@@ -91,14 +81,10 @@ Match the metric to the task:
 
 ## Production Monitoring
 
-Static test suites catch regressions only if you run them. In production, you need continuous monitoring on real traffic.
-
 **Key insight**: Don't alert on individual sample failures. Alert on statistically significant drops in aggregate metrics.
 
 ## Guardrails
 
 Constitutional Classifiers (Anthropic, 2025) reduced jailbreak success from **86% to 4.4%** with only 0.38% increase in false refusals on legitimate queries. Runtime guardrails work at this scale when built on synthetically generated training data aligned to a constitution.
-
-Defense in depth: input validation (PII detection, jailbreak detection, topic bounds) → model inference (Constitutional AI training) → output validation (toxicity, schema) → business logic checks. No single layer is sufficient.
 
 For implementation patterns, framework comparisons, and code examples, see [[ai/output/eval-and-quality-gates-reference]].

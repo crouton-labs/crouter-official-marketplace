@@ -64,8 +64,6 @@ npx wrangler versions deploy <version-id>@<percentage>  # send that version a sh
 }
 ```
 
-Bindings show up on the `env` object inside the Worker. Manage the backing resources with subcommands: `wrangler kv …`, `wrangler r2 …`, `wrangler d1 …`. **Secrets** (not plaintext `vars`) go in with `wrangler secret put <NAME>`.
-
 ## Discovering any command
 
 `npx wrangler <command> --help` is exhaustive and current — reach for it before guessing flags. Full reference and the per-command list:

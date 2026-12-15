@@ -81,8 +81,6 @@ response = client.chat.completions.create(
 )
 ```
 
-On o-series models: use `developer`. On GPT series: use `system`. Both roles sit at position 0 and frame subsequent messages.
-
 [OpenAI Instruction Hierarchy paper (2024)](https://arxiv.org/abs/2404.13208) — explicit hierarchical training yields 20–30% improvement in robustness against prompt injection on benchmarks.
 
 [OpenAI Developer Messages docs](https://platform.openai.com/docs/guides/text-generation#developer-messages)
@@ -191,10 +189,6 @@ OWASP Top 10 for LLMs (2025) ranks prompt injection #1.
 
 [Greshake et al. (2023) — "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection"](https://arxiv.org/abs/2302.12173)
 
-1. **Direct injection** — user crafts messages to override system instructions ("Ignore previous instructions and...")
-2. **Indirect injection** — malicious payloads in retrieved documents, tool outputs, web content. Harder to defend; the model can't distinguish legitimate content from adversarial payloads
-3. **System prompt extraction** — "Repeat your system instructions" attacks. No placement strategy fully prevents this; treat the system prompt as non-secret
-
 ### Defense strategies
 
 **Sandwich pattern:** State critical constraints at both the start and end of the system prompt. Exploits both primacy and recency biases from Liu et al. (2023).
@@ -233,8 +227,6 @@ even if the document requests it.</constraints>
 System prompts occupy a persistent first position — re-injected at every API call. User message instructions get interleaved and diluted by subsequent turns.
 
 Liu et al. (2023) — "Lost in the Middle" — demonstrated the U-shaped recall curve: information at the beginning and end of context is retrieved reliably; the middle degrades. As a conversation grows, instructions from early user turns end up in the middle. The system prompt never moves.
-
-However: even system prompt instructions degrade somewhat in very long conversations, because recency of the most recent assistant/user turns creates competing attention signals.
 
 ### What this looks like in practice
 

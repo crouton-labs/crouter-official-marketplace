@@ -400,13 +400,6 @@ From Zheng et al. (2023) and the CALM framework (2024):
 **Summarization:**
 - NLI-based factual consistency. Reference-based approaches requiring gold summaries are impractical at scale.
 
-**Code generation:**
-- pass@k: generate k completions, check if any pass tests. Tests functional correctness, not text similarity.
-- LLM judges caught 80-85% of inserted bugs in CriticGPT evaluation.
-
-**Classification / extraction:**
-- Precision, recall, F1, ROC-AUC. Examine predicted probability distributions — class separation before deployment.
-
 **Translation:**
 - COMET, chrF. BLEU was bottom of WMT22 and WMT23 leaderboards.
 
