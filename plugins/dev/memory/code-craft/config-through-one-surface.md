@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you need a configuration value at a use site and the service's designated configuration surface does not expose it, this preference should be read because a second read path makes the effective value depend on which code path ran.
+when-and-why-to-read: When you need a configuration value at a use site and the service's configuration surface doesn't expose it, read this because the quick route is the wrong one.
 short-form: Read and validate each configuration value through one designated service surface.
 ---
 

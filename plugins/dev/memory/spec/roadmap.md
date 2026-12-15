@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a spec orchestrator is sequencing shape, design, and requirements phases across nodes, this knowledge should be read because each handoff preserves the settled contract only when it moves through canonical artifacts, and a gap found downstream must flow back to the artifact that owns it.
+when-and-why-to-read: When a spec orchestrator is sequencing shape, design and requirements phases across nodes, read this because handoffs only preserve the settled contract when routed correctly.
 short-form: Shape, then optional design, then requirements — each phase handed canonical artifacts, gaps resolved through the owning artifact, only the affected handoff rerun.
 rationale: >-
   Orchestrators ran every specification through a fixed phase checklist, and requirements writers inherited the originating conversation — so they absorbed its assumptions instead of detecting what the documents failed to say. Gap fixes were also patched downstream, leaving the owning artifact stale. The generic parallelism threshold is deliberately absent — the builtin orchestration layer owns it; phase tracking and user-approval calibration are absent because the orchestration kernel and escalation layers own them.

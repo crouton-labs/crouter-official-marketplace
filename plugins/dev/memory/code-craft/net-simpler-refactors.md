@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you are planning or reviewing a fix or refactor, this preference should be read because framing the change around deletion and uniformity exposes patches that merely move complexity into a new special case.
+when-and-why-to-read: When planning or reviewing a bug fix or refactor of existing code, read this because the first fix you reach for may be the wrong shape.
 short-form: A fix or refactor should delete scar tissue and leave one cleaner, more uniform pattern.
 ---
 

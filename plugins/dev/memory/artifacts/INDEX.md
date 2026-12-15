@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a spec, design, or plan node is about to write, name, or hand off its artifact, this knowledge should be read because downstream nodes locate, trust, and build on the artifact only when the chain's names, pointers, and purity rules hold.
+when-and-why-to-read: When a spec, design or plan node is about to write, name or hand off its artifact, read this because downstream nodes only find and trust artifacts that follow the shared contract.
 short-form: The shared contract for dev artifacts — the typed chain, document names, stitching, pointers, purity, scope, and links to the spec, design, and plan schemas.
 rationale: >-
   The three artifact kinds carried three incompatible notions of naming, hand-off, and master documents, so the spec→design→plan chain had no typed handoff and every downstream node reconstructed its inputs from conversation. The scope-expansion ask and the ASD-STE100 style paragraph were also duplicated near-verbatim across six files, drifting independently. This document states each shared rule once; the schema leaves carry only what differs per artifact. The parallelism threshold for orchestrator promotion is deliberately absent from this cluster — the builtin orchestration layer owns it.

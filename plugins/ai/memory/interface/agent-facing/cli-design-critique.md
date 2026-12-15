@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are writing or reviewing -h text for an agent-driven CLI and the draft already feels helpful and complete, this critique should be read because it shows a capable agent's best unassisted draft failing a line-by-line human review — the annotated diff marks the exact instincts (verb rows at root, schemas at branch, promoted warnings, restated contracts) that feel right while quietly breaking progressive disclosure.
+when-and-why-to-read: When writing or reviewing -h text for an agent CLI that already feels complete, read this because a draft that seems good can fail a line-by-line review.
 short-form: A capable agent's unassisted -h draft for a fictional CLI, the line-by-line human review that failed it, and the corrected version — the annotated diff between default instinct and the bar.
 ---
 # Critique: a naive `mesh` help draft, reviewed

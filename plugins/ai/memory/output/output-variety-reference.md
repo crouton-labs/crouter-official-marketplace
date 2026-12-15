@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the output-variety skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When applying output-variety and you need code for history buffers, constraint pools, example rotation or seed injection, read this because the guide leaves out implementations.
 short-form: Deep-dive companion to the output-variety skill — worked examples and the full catalog the skill body points to.
 ---
 # Output Variety Reference

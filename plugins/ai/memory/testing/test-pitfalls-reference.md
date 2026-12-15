@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the test-pitfalls skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When auditing agent-written tests and you need the failure-mode catalog or audit greps, read this because the guide lists guardrails but not how to detect each cheat.
 short-form: Deep-dive companion to the test-pitfalls skill — worked examples and the full catalog the skill body points to.
 ---
 # test-pitfalls — reference

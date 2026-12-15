@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are wiring the test feedback loop for coding agents — setting up CI, writing CLAUDE.md/AGENTS.md, picking a runner, or debugging agent doom loops — this skill should be read because it shows how to make the loop fast, deterministic, and remediation-bearing so agents iterate productively.
+when-and-why-to-read: When wiring the test feedback loop for coding agents, covering CI, CLAUDE.md or AGENTS.md test instructions, runner choice or agent doom loops, read this because harness quality limits agent quality.
 short-form: Design the test feedback loop for coding agents — fast, deterministic, diff-friendly, remediation-bearing CI.
 ---
 

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When writing an implementation plan from a specification, design, or requirement, this knowledge should be read because an implementer builds confidently from whatever the plan says, so its ground, scope, and review determine whether the right thing gets built.
+when-and-why-to-read: When writing an implementation plan from a spec, design or requirement, read this because implementers trust the plan, so its ground and scope errors become build errors.
 short-form: Ground the plan in exploration evidence, plan the simplest complete implementation, and give it one review pass with lenses as questions.
 rationale: >-
   Planners drew affected areas from an assumed blast radius, expanded scope with codebase opportunities, and shipped unreviewed plans — and a plan that is 80% right costs more than no plan, because agents build the wrong thing confidently. The task shape and plan structure are deliberately absent here — [[dev/artifacts/plan]] owns them at writing time; the scope-expansion ask and style line are absent because [[dev/artifacts]] owns them once. Review lenses are questions within one assignment, never separate reviewer nodes.

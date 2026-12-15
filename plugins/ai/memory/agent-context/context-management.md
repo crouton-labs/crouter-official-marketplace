@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are dealing with context windows — token budgeting, RAG, prompt caching, compression, long-context overflow, or multi-turn strategies — this skill should be read because it covers the context-engineering patterns for LLM applications.
+when-and-why-to-read: When handling token budgeting, RAG, prompt caching, compression or long-context overflow in an LLM system, read this because intuitive choices there degrade quality and cost.
 short-form: Token budgeting, placement effects, RAG, prompt caching, compression, and multi-turn context strategies.
 ---
 

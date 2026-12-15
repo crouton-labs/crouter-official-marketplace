@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the cli-design skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When applying cli-design and you want an annotated example of a full agent CLI's root, branches, mutators, spawns and pagination, read this because the spec alone shows no worked output.
 short-form: Deep-dive companion to the cli-design skill — worked examples and the full catalog the skill body points to.
 ---
 # Annotated Example: `agentctl`

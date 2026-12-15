@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you are about to add a fallback, fail-safe, heuristic, compatibility shim, or edge-case rule to make a case work, this preference should be read because the guard often hides a broken invariant and turns one defective path into two paths that must remain coherent.
+when-and-why-to-read: When about to add a fallback, fail-safe, heuristic, compatibility shim or edge-case rule to make a case work, read this because the quick patch is often the wrong one.
 short-form: Stop before adding a fallback or heuristic; restore the invariant and one authoritative path instead.
 ---
 

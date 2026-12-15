@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When an optimization or protective mechanism would add structural complexity and the user did not request it, this preference should be read because early-stage projects often benefit more from proving the design than from machinery that reduces costs they do not yet experience.
+when-and-why-to-read: When an optimization or protective mechanism would add complexity the user didn't request, read this because adding it unasked costs more than it seems.
 short-form: Skip structurally costly optimization until its value is clear; ask the user when the tradeoff is genuinely ambiguous.
 ---
 

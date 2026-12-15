@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a repository's memory store holds gotchas but no pre-computed cross-cutting understanding — agents re-derive end-to-end flows, ownership boundaries, or product rationale every session — this knowledge should be read because building the corpus through its phased process lands ~dozens of interlocking documents that stay consistent, instead of an ad-hoc pile that drifts in shape and duplicates the gotchas it should frame.
+when-and-why-to-read: When a repository's memory holds incident gotchas but no cross-cutting understanding and agents re-derive flows or ownership each session, read this because ad hoc memories duplicate and drift.
 short-form: The architecture-memory corpus — three document classes (arch/ slices, patterns/, product/) and the phased process that builds one for a repository.
 rationale: "This process was developed live on two large repositories and its calibration points (owner-approved tree, representative round before fan-out, the surprise bar) each exist because skipping them produced rework: unapproved trees got restructured, and the first drafts written before the inclusion bar was calibrated needed line-by-line cuts."
 ---

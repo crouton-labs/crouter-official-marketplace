@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When the user is stuck or asks for a breakthrough, fresh thinking, or out-of-the-box ideas on a problem, this skill should be read because independent advisor perspectives expose non-obvious approaches worth testing.
+when-and-why-to-read: When the user is stuck or asks for a breakthrough, fresh thinking or out-of-the-box ideas, read this because a single viewpoint repeats the obvious approaches.
 short-form: Breakthrough thinking — use independent advisor lenses when they will broaden the insight, then synthesize actionable approaches.
 ---
 

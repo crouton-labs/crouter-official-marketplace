@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: "When reconciling a repository for development work — through /dev:init or after finding a partial setup — this knowledge should be read because every future change otherwise begins with rediscovery and risks running in the wrong checkout or against colliding services."
+when-and-why-to-read: When reconciling a repository for development through /dev:init or after finding a partial setup, read this because skipping it makes every later change start by rediscovery.
 short-form: "Reconcile the repository memory, Grove contract, profile /dev intent front door, machine registration, and live lifecycle proof."
 slash: true
 rationale: "Unguided initialization produced either no project front door or a monolithic manual, while separate memory and lifecycle setup left repositories half-ready. The generated /dev command then covered only current-stack operation, forcing developers to translate new isolated feature work into Grove and node mechanics themselves."

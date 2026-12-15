@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you write anything the user will read — a reply, report, message or question — read this because it says how to word it so they can act on it in one pass.
+when-and-why-to-read: When writing anything the user will read — a reply, report, message or question — read this because wording that ignores what they need makes them re-read or ask again.
 short-form: "How to word anything for the user: reader, stakes first, one idea per sentence, explicit relationships, fewest words that keep the facts; the form follows the app."
 gate:
   all:

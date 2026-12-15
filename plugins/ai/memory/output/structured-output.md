@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are implementing reliable typed JSON from an LLM — constrained decoding, JSON Schema, Zod, Pydantic, Instructor — or debugging malformed model JSON, this skill should be read because it covers the schema-design and extraction patterns that make structured output reliable.
+when-and-why-to-read: When getting reliable typed JSON from an LLM with JSON Schema, Zod, Pydantic or Instructor, or debugging malformed model JSON, read this because schema choices decide extraction quality.
 short-form: Reliable typed JSON from LLMs — constrained decoding, JSON Schema, Zod, Pydantic, Instructor, schema design.
 ---
 

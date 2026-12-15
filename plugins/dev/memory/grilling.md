@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When the user asks to be grilled, wants a plan or decision stress-tested, or you are tasked with drawing a set of decisions out of them, this knowledge should be read because asking in the wrong order or asking questions with obvious answers wastes the user's turns and leaves branches of the decision silently assumed.
+when-and-why-to-read: When the user asks to be grilled, wants a plan or decision stress-tested, or you must draw decisions out of them, read this because wrong question order wastes their turns and leaves branches assumed.
 short-form: Grill the user down a design tree; each round is one inbox page asking every independent frontier question; skip obvious answers; look up facts yourself.
 rationale: Grilling rounds asked one question at a time, asked questions whose answer was obvious, and asked the user for facts an agent could look up.
 slash: true

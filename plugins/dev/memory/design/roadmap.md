@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a design orchestrator is deciding whether and how to split a design into sub-designs, this knowledge should be read because sub-designs compose only across contracts written before delegation, and integration failures surface after the parts are already drawn.
+when-and-why-to-read: When a design orchestrator is deciding whether and how to split a design into sub-designs, read this because sub-designs only compose when the splitting is done right.
 short-form: Write the inter-part contracts first, delegate bounded sub-designs, then integrate — contracts honored both sides, no gaps or overlaps, flows composing.
 rationale: >-
   Parallel sub-designers invented incompatible assumptions when the seams between them were not written down first, and orchestrators concatenated parts instead of integrating them. The generic parallelism threshold is deliberately absent — the builtin orchestration layer owns it; only the design-specific trigger lives here.

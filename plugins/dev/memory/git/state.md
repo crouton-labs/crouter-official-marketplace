@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When the user invokes /dev:git:state, or asks whether it is safe to commit or push right now, this knowledge should be read because it produces the branch-and-drift briefing they use to decide, in a shape that hides every repo with nothing to decide.
+when-and-why-to-read: When the user invokes /dev:git:state or asks whether it is safe to commit or push now, read this because the briefing has a required shape and scope.
 short-form: Report branch, drift, and what is dirty vs committed-but-unpushed for the repos in play — compact arrow drift, bold-led work bullets, ending with an offer to commit/rebase/push.
 rationale: Table and pure-prose formats were both rejected; the chosen shape is prose with bold-lead work bullets, ahead/behind and branch always present, and clean repos reduced to nothing.
 slash: true

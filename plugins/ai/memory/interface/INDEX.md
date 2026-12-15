@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are designing the surfaces around an LLM — a CLI or structured tool an agent drives, or the UI/UX an agent presents to a human — open this dir because it splits into agent-facing (cli, tool) and human-facing (agentic ui, ux) interface playbooks.
+when-and-why-to-read: When designing a CLI or tool an agent drives, or the UI or UX an agent presents to a human, open this dir because it routes to the guide for each surface.
 short-form: Interface design for AI systems — agent-facing (cli, tool) and human-facing (agentic ui, ux).
 ---
 

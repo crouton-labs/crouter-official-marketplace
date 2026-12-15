@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are building evals or CI quality gates for an LLM system — LLM-as-judge, prompt regression tests, validation pipelines, guardrails, or production monitoring — this skill should be read because it covers the evaluation strategies and metrics that actually catch regressions.
+when-and-why-to-read: When building evals or CI quality gates for an LLM system, covering LLM-as-judge, regression tests, guardrails or monitoring, read this because common eval setups measure the wrong things.
 short-form: Evaluation strategies and quality gates for LLM systems — LLM-as-judge, regression tests, validation, guardrails, monitoring.
 ---
 

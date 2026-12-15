@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are building anything on top of LLMs — designing prompts or agent context, agent tools or CLIs, multi-agent orchestration, structured output, evals, or the UI/UX an agent presents to a human — open this dir because it holds the AI-engineering playbooks for those areas.
+when-and-why-to-read: When building on LLMs — prompts, agent context, tools or CLIs, orchestration, structured output, evals, testing agent code, or agent UI — open this dir because it routes to the playbook for each.
 short-form: AI-engineering skills — interface (agent + human facing), agent-context, orchestration, output, and testing for LLM systems.
 surfaces:
   - on: boot

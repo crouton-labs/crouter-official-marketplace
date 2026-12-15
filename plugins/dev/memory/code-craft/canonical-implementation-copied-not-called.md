@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you are about to write a helper, prompt, or memory that repeats guidance or a decision owned elsewhere, especially across a module, plugin, project, or user boundary, this preference should be read because the copy is the one that stops receiving fixes and later diverges without an obvious source.
+when-and-why-to-read: When writing a helper, prompt or memory that repeats guidance or a decision owned elsewhere, especially across a module, plugin or project boundary, read this because copies drift from the original.
 short-form: Find and call the canonical implementation; split pure shared layers instead of copying blocked code or prose.
 ---
 

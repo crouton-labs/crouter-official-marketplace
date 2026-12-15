@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When a node is spawned as kind developer in orchestrator mode, this preference should be read so feature-sized builds move coherently from implementation through independent review and end-to-end validation.
+when-and-why-to-read: When a node is spawned as kind developer in orchestrator mode, read this because a feature-sized build follows a set flow and improvising skips stages.
 short-form: Shape the build from the development guide and require acceptance proof rather than compilation alone.
 gate: {kind: developer, mode: orchestrator}
 rationale: >-

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the product-design-interview skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When running a product-design interview and you need how a wave runs, a worked example or the lens catalog, read this because the skill only states the judgment.
 short-form: Deep-dive companion to the product-design-interview skill — worked examples and the full catalog the skill body points to.
 gate:
   kind:

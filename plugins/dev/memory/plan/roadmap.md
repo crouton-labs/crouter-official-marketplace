@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a plan orchestrator is choosing between a flat plan and part-plans, or synthesizing part-plans into an index, this knowledge should be read because the seams between domains are where integration bugs live, and only the synthesis pass can see across them.
+when-and-why-to-read: When a plan orchestrator is choosing between a flat plan and part-plans, or synthesizing part-plans into an index, read this because splitting the wrong way hides integration bugs.
 short-form: Split along domain seams, not size; delegate bounded part-plans; synthesize file ownership, naming, and integration gaps into one executable index plan.
 rationale: >-
   Orchestrators split plans by size rather than domain, and declared done after collecting parts — leaving two part-plans owning one file, misaligned names, and dependency edges visible only when all parts are read together. The generic parallelism threshold is deliberately absent — the builtin orchestration layer owns it; only the domain-seam trigger lives here.

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are setting the surfaces frontmatter on a new arch/, patterns/, or product/ memory, this knowledge should be read because routing decided per-doc from scratch lands inconsistently, and every misplaced entry is paid by all future agents at every boot or file read.
+when-and-why-to-read: When setting the surfaces frontmatter on a new arch/, patterns/ or product/ memory, read this because per-document routing decided from scratch comes out inconsistent.
 short-form: Default surface entries per architecture-memory class — slices and patterns fire on reads in their territory; product context rides boot for the kinds that shape work.
 ---
 

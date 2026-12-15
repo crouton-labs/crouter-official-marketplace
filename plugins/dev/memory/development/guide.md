@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When shaping or reshaping a build roadmap — choosing a development style, choosing the order of units to hand out, or setting exit criteria for a software goal — this knowledge should be read so each unit matches the goal's risk and clears an objective done-bar before downstream work compounds an upstream mistake.
+when-and-why-to-read: When shaping or reshaping a build roadmap — choosing a development style, the order of units to hand out, or exit criteria — read this because the wrong style compounds an early mistake.
 short-form: Use when shaping or reshaping a build roadmap — choosing a development style, choosing the order of units to hand out, or setting exit criteria for a software goal.
 gate: {kind: developer}
 surfaces:

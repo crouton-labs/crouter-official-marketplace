@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the tool-design skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When writing tool definitions and you need exact MCP, Anthropic or OpenAI formats or before/after description examples, read this because the guide omits the concrete formats.
 short-form: Deep-dive companion to the tool-design skill — worked examples and the full catalog the skill body points to.
 ---
 # Tool Design Reference

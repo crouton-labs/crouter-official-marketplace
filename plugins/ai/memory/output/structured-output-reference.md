@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the structured-output skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When implementing structured output and you need Zod, Pydantic, Instructor or Vercel AI SDK code, provider details or failure modes, read this because the guide has no code.
 short-form: Deep-dive companion to the structured-output skill — worked examples and the full catalog the skill body points to.
 ---
 # Structured Output Reference

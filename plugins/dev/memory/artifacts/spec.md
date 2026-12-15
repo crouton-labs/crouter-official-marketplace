@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When drafting the specification document itself, this knowledge should be read because a spec covering the right dimensions at the right depth lets design and planning proceed without inventing intent.
+when-and-why-to-read: When drafting the specification document itself, read this because a spec drafted without it forces later stages to guess intent.
 short-form: The spec artifact schema — the dimensions a specification covers, how depth follows stakes, and the finished bar.
 rationale: >-
   The dimensions list rode at boot content inside the spec guide, charging every spec wake for a shape needed only at writing time; writers also treated the list as a mandatory template and padded sections that carried nothing for the request at hand.
