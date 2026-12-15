@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are asked to make a page, screen, component or app look great, distinctive, polished or less generic — or to design, restyle or redesign any visual UI — this knowledge should be read because it runs the design pass in order and names the one document that owns each step, so the work is not built from model defaults and checked only at the end.
+when-and-why-to-read: "When asked to make a page, screen, component or app look great, distinctive or less generic, or to restyle any UI, read this because skipping its ordered pass gives default looks."
 short-form: "/web:design — the visual design pass: understand the job, set a direction, fix the system, build, polish, review; each step names the documents to read."
 slash: true
 surfaces:

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you build a popup, options page, side panel, context menu, command, notification, omnibox or devtools panel, this knowledge should be read because each surface has a different lifetime (a popup dies on blur) and a different manifest entry.
+when-and-why-to-read: "When building a Chrome extension popup, options page, side panel, context menu, notification, omnibox or devtools panel, read this because each surface has its own manifest and lifecycle rules."
 short-form: "Extension UI surfaces: popup, options page, side panel, context menus, commands, notifications, omnibox, devtools panel."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/ui-surfaces.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -21,8 +21,6 @@ rationale: >-
 9. Choosing the right surface
 
 ## 1. Popup
-
-The popup is an HTML page shown when the user clicks the extension icon. It is **destroyed immediately** when it loses focus (clicking elsewhere, switching tabs).
 
 ### Manifest
 

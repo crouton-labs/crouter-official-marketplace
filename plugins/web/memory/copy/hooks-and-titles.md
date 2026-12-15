@@ -1,14 +1,12 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are writing the opening line, intro or title of an article, blog post, newsletter or long-form post, this knowledge should be read because a cliché opener ("In today's fast-paced world", "Have you ever wondered") or a title that is either vague or gives away the answer loses the reader before the second sentence.
+when-and-why-to-read: "When writing a headline, title, opening line or intro for an article or post, read this because the opening decides whether the rest gets read."
 short-form: "Hooks and titles: a hook's one job is to make the reader want sentence 2, pulled by five levers (open a gap, break a prediction, drop into a scene, promise a payoff, borrow weight); an 18-hook catalog with type-fit table, 30 opener formulas, intro frameworks (PAS, AIDA, BAB, FAB, PASTOR, 4 U's), opener anti-patterns, and title formulas with CTR data and platform length limits."
 rationale: >-
   Adapted from samber's copywriting-hooks and technical-article-writer skills (github.com/samber/cc-skills, MIT); French-language material and the skills' interview and output workflows were dropped. This document owns openings and titles. AI-generated phrase tells live in [[web/copy/ai-writing-tells]]; article structure in [[web/copy/technical-articles]]; end-of-article asks in [[web/copy/cta]]; landing-page headlines in [[web/frontend/marketing-pages]].
 ---
 
 # Hooks and titles
-
-A **title** is what the reader sees before clicking. A **hook** is what they read after. Both earn attention through different mechanisms: the title competes for clicks in a feed or search result; the hook earns continued reading after the click.
 
 ## The method
 
@@ -613,10 +611,6 @@ Works only when immediately subverted (Tim Urban) or ironic. Played straight equ
 ### 6. The platitude quote
 
 "As Einstein said...". Almost always misattributed. The quoted maxims are already cognitively cached, so they trigger fluency without surprise. If you must open with a quote, use a specific one from a verifiable source plus your own disagreement or extension.
-
-### 7. The apologetic preamble
-
-"I'm not an expert, but...". Destroys authority pre-emptively. If the reader has to discount you in sentence one, why finish the article?
 
 ### 8. The rhetorical-question chain
 

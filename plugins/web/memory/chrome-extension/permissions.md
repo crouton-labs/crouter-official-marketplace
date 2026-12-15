@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you add or change extension permissions or host permissions, this knowledge should be read because broad permissions trigger slow manual Chrome Web Store review and scary install warnings.
+when-and-why-to-read: "When adding or reviewing permissions or host permissions in a Chrome extension, or an install warning scares users, read this because over-asking gets rejected and loses installs."
 short-form: "Extension permissions: types, every permission and its warning, the activeTab strategy, optional permissions requested at runtime."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/permissions.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -73,8 +73,6 @@ rationale: >-
 
 ## 3. activeTab strategy
 
-`activeTab` is the most important permission for CWS-friendly extensions. It grants temporary access to the current tab ONLY when the user explicitly invokes the extension:
-
 **Triggers that grant activeTab**:
 
 - Clicking the extension icon (action)
@@ -135,14 +133,6 @@ document.getElementById("enable-btn")!.addEventListener("click", async () => {
 });
 ```
 
-### Best practices for runtime permission requests
-
-1. **Explain before asking**: show why the permission is needed before calling request()
-2. **Request just-in-time**: ask when the user activates the feature, not at startup
-3. **Handle denial gracefully**: the feature should degrade, not crash
-4. **Don't ask repeatedly**: if denied, show a manual enable path
-5. **Combine permissions**: batch related permissions in one request dialog
-
 ### Permissions you CANNOT request at runtime
 
 Some permissions can only be declared in manifest `permissions`: `debugger`, `declarativeNetRequest`, `devtools`, `experimental`, `geolocation`, `mdns`, `proxy`, `tts`, `ttsEngine`, `wallpaper`.
@@ -170,8 +160,6 @@ Host permissions control which origins the extension can interact with:
 ```
 
 ### Host permission with activeTab
-
-With `activeTab`, you don't need host_permissions for the current tab when the user invokes the extension. You only need host_permissions for:
 
 - Background fetches to your API
 - Programmatic tab injection without user gesture

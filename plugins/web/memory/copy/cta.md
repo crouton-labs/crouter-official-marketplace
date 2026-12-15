@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are writing or reviewing the call to action at the end of an article, blog post or newsletter issue, this knowledge should be read because a generic "Subscribe for more" or a hard-sell "Book a demo" on a learning post converts at the noise floor, and the right ask depends on context, objective and audience.
+when-and-why-to-read: "When writing the call to action at the end of an article or post, read this because a weak or mismatched ask wastes the readers you already won."
 short-form: "End-of-article CTAs: one primary ask, chosen from context × objective × funnel stage (archetypes A–K), with a specific value statement, honest proof beside the ask, a persuasion mechanism only when the audience supports it, twelve named anti-patterns, A/B test priority and sample sizes, and a CTA accessibility checklist."
 rationale: >-
   Adapted from samber's copywriting-cta skill (github.com/samber/cc-skills, MIT); the interview workflow and tool lists were dropped. This document owns calls to action at the end of written content. Hooks and titles live in [[web/copy/hooks-and-titles]]; landing-page copy and CTAs in [[web/frontend/marketing-pages]].
@@ -359,8 +359,6 @@ The default for sophisticated, skeptical, or repeat-reader audiences is **None /
 
 **Use when:** The CTA is a lead-gen capture and you can offer something genuinely useful with zero pre-conditions. Reader gets the asset; you get the email.
 
-**Cialdini's principle:** People feel obligated to reciprocate gifts. If you give first, asking for something later (email, attention, a paid upgrade) gets a meaningfully higher yes-rate.
-
 **How to write it well:**
 
 - Lead with the gift. "Get the [specific artifact] mentioned above." The ask is implicit (you'll need to enter your email to receive it).
@@ -529,9 +527,6 @@ Twelve failure modes that recur across end-of-article CTAs.
 
 **Why it fails:**
 
-- Generic adjectives stack without adding information — each empty word cuts credibility, and by word four the reader has tuned out.
-- Every industry has its own catalog: tech ("AI-infused," "enterprise-grade," "single pane of glass," "synergy," "leverage," "seamless," "scalable," "at scale," "digital transformation" — Redis published an audit of buzzwords developers hate), finance ("alpha," "asymmetric upside," "best-in-class"), wellness ("transformative," "holistic," "intentional," "elevated"), B2B SaaS ("unlock," "empower," "supercharge").
-
 **Fix:** Replace every adjective with a concrete number or example. "Enterprise-grade reliability" → "99.99% uptime, measured over the last 24 months." "Seamless integration" → "Three steps, works with [specific tools]." "Transformative coaching" → "12-week program, 1:1, every session recorded."
 
 ### 7. Theatrical urgency
@@ -547,8 +542,6 @@ Twelve failure modes that recur across end-of-article CTAs.
 **Fix:** Real number, named logos, named testimonial. "Join 2,437 engineers" beats "thousands." Recognizable brand logos beat "Fortune 500 customers." Named testimonial with role and company beats "Happy Reader."
 
 ### 9. Subscribe form with seven fields
-
-**Why it fails:** Each additional form field reduces conversion. Email-only forms convert 2-5x better than multi-field forms in most published case studies.
 
 **Fix:** Capture email only. Ask for name, role, or preferences after the initial subscribe, via a welcome email or a profile completion prompt. Never block the first conversion on metadata you can collect later.
 
@@ -625,8 +618,6 @@ Test variables in this order (Foundry CRO's "priority stack" plus operator exper
 
 ### Method: one variable per test
 
-**Always change one variable per test.** HubSpot's Carly Stec: "Avoid testing multiple variables at the same time." Multi-variable tests produce results you can't attribute. The lift could be from any of the changes or from interactions between them.
-
 Exception: if you're testing two entirely different CTA concepts (e.g., transitional asset vs. direct demo CTA on a MOFU post), that's a multi-variable test by necessity. Frame it as "concept A vs. concept B", not as a granular optimization.
 
 ### Sample size: rule of thumb
@@ -639,8 +630,6 @@ The honest formula is full statistical power calculation; the rule of thumb for 
 - **Baseline > 10%:** need ~500-2,000 per variant.
 
 If you're trying to detect smaller lifts (10% relative), roughly 4x these numbers. If you're trying to detect larger lifts (50% relative), roughly one-quarter.
-
-Calculator: any standard A/B test sample size calculator (Optimizely, VWO, Evan Miller's online calculator). Plug in baseline rate + minimum detectable effect + power (typically 80%) + significance (typically 95%).
 
 **Run time:** at least one full week, preferably two, regardless of when you hit the sample size. Weekday vs. weekend traffic differs. Newsletter readers behave differently right after publish vs. one week later.
 

@@ -35,12 +35,6 @@ All require `"storage"` permission. All APIs are async (Promise-based in MV3).
 | MV3 only | No | No | Yes (Chrome 102+) |
 | `unlimitedStorage` | Yes | No | No |
 
-### When to use which
-
-- **`storage.local`**: large data, caches, tokens, anything that should persist across browser restarts
-- **`storage.sync`**: user preferences/settings (syncs to all user's Chrome instances)
-- **`storage.session`**: ephemeral state that should survive SW restarts but not browser restarts (computed caches, temporary auth, in-progress operations)
-
 ## 2. Basic CRUD operations
 
 ```typescript
@@ -301,8 +295,6 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 
 ## 7. IndexedDB in extensions
 
-For complex data (large blobs, structured queries, indexes), use IndexedDB. Available in service worker, popup, options, and content scripts.
-
 ```typescript
 // In service worker (no DOM, but IndexedDB works)
 function openDB(): Promise<IDBDatabase> {
@@ -320,4 +312,3 @@ function openDB(): Promise<IDBDatabase> {
 }
 ```
 
-Prefer `chrome.storage` for simple key-value data. Use IndexedDB only when you need indexes, transactions, or binary blob storage.

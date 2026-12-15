@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you decide what beats a short video needs, how long each archetype (product demo, feature announcement, changelog, testimonial reel, OSS showcase, CLI demo, year in review, logo bumper, pricing reveal) should run, or whether a video is good or slop, this knowledge should be read because a video that lists features instead of telling one story, uses several accents, glows or lorem, or runs long by enumerating reads as generated.
+when-and-why-to-read: "When planning a product demo or promo video, deciding to use a template, compose or build new, or judging its quality, read this because most generated videos come out slop."
 short-form: "Video anatomy: template vs compose vs build new; the 6-beat product demo (hook, positioning, product reveal, features, proof, CTA); the good-vs-slop bar (one accent, real product large and legible, real content, ~18–45s, no glow washes, no feature lists); and per-archetype beat tables with durations and frame math."
 rationale: >-
   Adapted from remocn (github.com/remocn/remocn, MIT): skills/remocn/references/anatomy.md and references/archetypes/*.md, with remocn component names, install lines and code stripped and archetype notes that only name catalog components dropped. This document owns video structure and the quality bar; planning the storyboard and frame budget lives in [[web/video/storyboard]], checking the render in [[web/video/scene-review]].

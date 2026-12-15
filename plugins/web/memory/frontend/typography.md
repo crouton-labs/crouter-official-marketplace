@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are choosing typefaces, a type scale, leading, tracking, measure or font loading for a page or app, this knowledge should be read because a face picked by reflex or a size guessed outside the known ranges (Inter as the display face, inherited 1.2 leading, a third family, faked bold) is what makes type look unchosen.
+when-and-why-to-read: "When choosing fonts, sizes, line height, scale or type pairing for a page or app, read this because default type choices are why pages look generic."
 short-form: "Typography: type in numbers (two families, three weights, 1.25 scale from 16px, display tracking and leading by size, measure in ch); choosing faces brand-first by class, serif vs sans, seven evaluation criteria, modular-scale ratios, pairing; faces models over-use and faces to consider; wordmark; loading and web-font performance; variable fonts; fluid type; system stacks; text-wrap balance vs pretty, font smoothing, tabular numbers; legibility minimums; licensing; type tokens; common mistakes."
 rationale: >-
   The numeric type rules, font lists, wordmark and loading rules come from Hallmark's craft and fonts references (github.com/Nutlope/hallmark, MIT), moved here from [[web/frontend/visual-craft]]. The selection process, classification, scale ratios, pairing, variable fonts, performance, licensing, tokens, mistakes and disagreements are adapted from samber's frontend-design-deslop typography reference (github.com/samber/cc-skills, MIT); added reflex faces from better-design's fonts reference (github.com/Moddingflow/better-design, MIT); text wrapping, font smoothing, font-family scope and tabular numbers from make-interfaces-feel-better (github.com/jakubkrehel/make-interfaces-feel-better, MIT). Where the sources gave different leading, tracking or hierarchy sizes, Hallmark's numbers were kept and the others dropped. Neighbours own: text-role sizes and section spacing [[web/frontend/marketing-pages]]; colour and contrast [[web/frontend/color]]; WCAG criteria [[web/frontend/accessibility]]; type sizes on small screens [[web/frontend/responsive]]; type tokens alongside the rest [[web/frontend/design-tokens]].
@@ -24,10 +24,6 @@ Type is voice made visible. Every typeface carries personality, every hierarchy 
 Start from brand personality (the 3 to 5 adjectives the brand is described by), then translate to typographic form. Never the reverse.
 
 Anchoring quotes:
-
-- "Typography exists to honor content" (Bringhurst)
-- "Typography and design should enhance communication, not just look attractive" (Spiekermann)
-- "If you have fewer choices, it often makes your life easier" (Spiekermann)
 
 The frameworks below draw on Bringhurst (proportion, rhythm, harmony), Ellen Lupton (Letter, Text, Grid), Spiekermann (type serving communication), and Paula Scher and Matthew Carter (bold identities, screen-legible type).
 
@@ -196,8 +192,6 @@ A mathematical hierarchy using a consistent ratio between sizes (Bringhurst, aft
 | Perfect fourth | 1.333 | distinct hierarchy  | editorial, marketing       |
 | Golden ratio   | 1.618 | dramatic, high-end  | premium, display-heavy     |
 
-Larger screens tolerate more dramatic ratios; smaller screens want conservative ones. Tools: typescale.io, precise-type.com.
-
 The default above is a 1.25 ratio from a 16px body; choose another ratio only with a reason from the content.
 
 ## Variable fonts
@@ -232,8 +226,6 @@ h1 {
   font-size: clamp(2rem, 5vw, 4rem);
 }
 ```
-
-Minimum 2rem, preferred 5vw, maximum 4rem. Use rem for min/max so user zoom is respected. Headings benefit most from fluid scaling; body can stay fixed. Test at 200 percent zoom.
 
 ## System font stacks
 
@@ -413,11 +405,6 @@ Contrast and the WCAG text-resize and text-spacing criteria are in [[web/fronten
 ## Print vs digital
 
 Print vs digital facts:
-
-- Resolution: 300dpi vs 72 to 100ppi
-- Body: 10 to 12pt print vs 15 to 25px digital
-- Print allows any font; digital is limited by availability and licensing
-- Print renders consistently; screens vary by device
 
 For cross-channel work, choose faces designed for both, test in both, consider superfamilies, ensure licensing covers all uses, and document per-medium size adjustments.
 

@@ -1,16 +1,12 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a web page must load a file from your extension, this knowledge should be read because undeclared resources are blocked, and over-broad declarations let any site fingerprint or abuse the extension.
+when-and-why-to-read: "When a Chrome extension must expose files to web pages or inject its scripts, CSS or iframes into a page, read this because wrong declaration fails or exposes the extension."
 short-form: "Web accessible resources: MV3 origin-scoped declaration and its security implications."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/web-accessible-resources.md. Architecture and routing live in [[web/chrome-extension/overview]].
 ---
 
 # Web Accessible Resources Reference
-
-## What are web accessible resources?
-
-Extension files (scripts, images, CSS, HTML) that web pages can access. By default, extension resources are NOT accessible from web pages. You must explicitly declare them.
 
 ## MV3 declaration (scoped by origin)
 
@@ -95,10 +91,6 @@ The iframe runs in the extension's origin and has access to chrome.\* APIs.
 
 ## Security implications
 
-**Fingerprinting risk**: any page matching the `matches` pattern can probe for your extension by trying to load a web_accessible_resource. Use `use_dynamic_url: true` to mitigate (URL changes each browser session).
-
 **Scope narrowly**: only expose files that MUST be page-accessible. Never expose your entire extension directory.
-
-**No sensitive data**: never put API keys, tokens, or private logic in web-accessible files. They're readable by any matching page.
 
 **Content script injection vs web_accessible_resources**: for script injection into the page, prefer `chrome.scripting.executeScript({ world: 'MAIN', func: ... })` over loading a web_accessible_resource via `<script>` tag. The former doesn't require the file to be web-accessible and is harder to fingerprint.

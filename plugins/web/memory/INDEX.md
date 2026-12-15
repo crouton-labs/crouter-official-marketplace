@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are about to design, critique, mock up, or debug a website or product UI — or you read frontend source before making a design decision — open this dir because it routes you to the one frontend document that owns the job instead of leaving you to design from defaults.
+when-and-why-to-read: "When asked to design, critique, mock up or debug a website or product UI and unsure which web design document applies, open this because it routes to the one owning the job."
 short-form: Web/frontend knowledge — visual direction, interface craft, UX heuristics, design workflow, HTML mockups, and frontend debugging.
 surfaces:
   - on: read

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you start or extend a Chrome extension and need to decide which execution context (service worker, content script, popup, side panel, offscreen) owns a feature, this knowledge should be read because putting logic in the wrong context, forgetting the service worker is ephemeral, or relaying network calls the wrong way are the root of most MV3 bugs.
+when-and-why-to-read: "When starting, planning or reviewing a Chrome extension (MV3) and deciding its structure, read this because the architecture choices are costly to change later."
 short-form: "Chrome extension (MV3) architecture: five execution contexts, how they message, the key rules, a decision tree for which context handles what, the build workflows, a minimal manifest, core code patterns and what not to do."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension (SKILL.md). This document owns extension architecture and routing; each linked document under web/chrome-extension owns one context or API area, and [[web/chrome-extension/crxjs]] owns the CRXJS build.
@@ -143,10 +143,6 @@ For detailed flow diagrams (three-layer bridge, cross-extension, storage broadca
 
 ## Decision tree: which context handles what?
 
-### "I need to run code when the user visits a page"
-
-→ Content script. Static (manifest) for known URL patterns, dynamic (chrome.scripting) for user-triggered injection. Default to isolated world unless you need page JS access. → Read [[web/chrome-extension/content-scripts]]
-
 ### "I need to make an HTTP request to my API"
 
 - From popup/options/side panel: direct fetch() works (extension origin, no CSP issues)
@@ -178,10 +174,6 @@ For detailed flow diagrams (three-layer bridge, cross-extension, storage broadca
 ### "I need DOM APIs in the background" (DOMParser, Canvas, Audio)
 
 → Offscreen document. One per extension, only chrome.runtime available. → Read [[web/chrome-extension/network-csp]]
-
-### "I need to authenticate with OAuth"
-
-→ chrome.identity.launchWebAuthFlow() or chrome.identity.getAuthToken() (Google only) → Read [[web/chrome-extension/service-worker]] (identity section)
 
 ## Workflow: new extension from scratch
 

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are drafting or editing prose a person will read — an article, post, email, docs page or marketing copy — or de-slopping an AI-assisted draft, this knowledge should be read because LLM-default vocabulary, padding and structure (delve, "It's not just X, it's Y", tricolons, recap closers, false balance) make readers discount everything else on the page.
+when-and-why-to-read: "When writing, editing or checking prose that must not read as AI-written (articles, posts, UI text), read this because readers spot those patterns and stop trusting the writing."
 short-form: "AI writing tells: strip chat artifacts, Markdown residue and em-dash density; cut padding (challenge/optimism sandwich, negative parallelism, forced threes, filler phrases, hedging, generic upbeat endings); fix discourse patterns (recap, catalog structure, false balance, ghost Q&A, constant granularity); single-word and phrase tell tables, structural, punctuation and statistical tells, detector unreliability, and a grep-able audit."
 rationale: >-
   Adapted from samber's humanizer-en-asd-ste100, copywriting-prose-creator and copywriting-hooks skills (github.com/samber/cc-skills, MIT); French tells and tool workflows were dropped, and STE rule cross-references removed from the de-slop passes. This document owns AI tells in prose. Visual and UI-copy tells live in [[web/frontend/ai-tells]]; the ASD-STE100 rules in [[web/copy/plain-technical-english]]; voice and style rules in [[web/copy/voice]].

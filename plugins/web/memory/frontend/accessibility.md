@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are building or reviewing a page or app that people with keyboards, screen readers, low vision, colour blindness or motion sensitivity must be able to use, this knowledge should be read because the WCAG 2.2 AA criteria that most often catch interface work (focus not obscured, target size, dragging alternatives, accessible authentication, redundant entry) are easy to miss, and an automated scan passes far less than it seems to.
+when-and-why-to-read: "When building or checking a page or component for accessibility, WCAG, contrast, keyboard use, focus, ARIA or screen readers, read this because failures are invisible to sighted mouse users."
 short-form: "Accessibility to WCAG 2.2 AA: contrast and colour independence; focus visible and managed; keyboard patterns; 24px minimum targets and drag alternatives; form labels, errors and authentication; native semantics first, then ARIA names and roles; motion and flashing; a criterion-by-criterion check table with exact scopes and exceptions; manual testing beyond scanners; accessibility tells."
 rationale: >-
   Adapted from samber's frontend-design-deslop accessibility reference (github.com/samber/cc-skills, MIT) and the semantics table and closing paragraph of better-design's web-quality reference (github.com/Moddingflow/better-design, MIT). Deslop's advice to draw the focus ring with box-shadow was dropped: [[web/frontend/states-and-interactions]] draws it with outline, and owns focus rings, 44px hit targets, form fields and modal behaviour. Contrast numbers and colour use are owned by [[web/frontend/color]]; reflow, zoom and text-spacing tests across widths by [[web/frontend/responsive]]; reduced-motion CSS by [[web/frontend/visual-craft]]; icon names by [[web/frontend/iconography]].
@@ -38,13 +38,6 @@ The default target is WCAG 2.2 AA, including applicable A criteria. This is not 
 - Manage focus across interactions: move focus into a modal or dialog on open and trap it there, return focus to the trigger on close, and never leave focus stranded on a removed element.
 - Do not remove focus outlines without replacing them with something at least as visible.
 
-## Keyboard navigation
-
-- Everything operable by mouse must be operable by keyboard, in a logical order that matches the visual order.
-- Composite widgets follow expected key patterns: arrow keys navigate menus and listboxes (not Tab between every item), Escape closes overlays, Enter and Space activate, and editable lists support a delete shortcut.
-- Do not put non-interactive elements in the tab order, and do not skip interactive ones.
-- Custom controls (a div acting as a button) must add the role, tabindex, and key handlers a native element gets for free — prefer native elements (`button`, `a`, `input`) precisely because they bring keyboard support and semantics already.
-
 ## Target size and pointer
 
 - Interactive targets must be at least 24 by 24 CSS pixels, or have enough spacing that a 24px-diameter circle centered on each does not overlap its neighbors (2.5.8 Target Size Minimum); padding counts toward the size.
@@ -62,11 +55,6 @@ The default target is WCAG 2.2 AA, including applicable A criteria. This is not 
 ## Names, roles and ARIA for common components
 
 The first rule of ARIA is to prefer native HTML, which carries role and behavior for free.
-
-- When you must add ARIA: icon-only buttons need an accessible name (`aria-label`); an HTML illustration or icon that conveys meaning needs a label, and a purely decorative one is hidden with `aria-hidden`.
-- Common patterns: a modal uses `role="dialog"`, `aria-modal="true"`, and a labelled title; a toggle uses a native checkbox or `role="switch"` with `aria-checked`; a tab set uses `role="tablist"`/`tab`/`tabpanel` with `aria-selected` and arrow-key navigation; a disclosure uses `aria-expanded`.
-- Live regions (`aria-live="polite"`) announce async feedback like toasts and validation summaries.
-- Do not put interactive content inside a hover-triggered tooltip, and do not give disabled buttons tooltips — they are out of the tab order and never announced, so surface the reason elsewhere.
 
 ## Motion
 
@@ -100,8 +88,6 @@ The first rule of ARIA is to prefer native HTML, which carries role and behavior
 | Flashing 2.3.1 | A: at most three flashes per second, or below general/red flash thresholds. Includes status blinking, glitch effects, and game strobes |
 | Pause 2.2.2 | A: automatically starting motion/blinking/scrolling lasting more than 5 s alongside other content needs pause/stop/hide unless essential |
 | Motion 2.3.3 | AAA: interaction-triggered animation can be disabled. Reduced-motion support improves quality: remove spatial movement/scale/parallax while retaining feedback/state. See [[web/frontend/visual-craft]] |
-
-Use native semantics and appropriate headings, landmarks, lists, tables, and forms. Use ARIA where needed. Hide decorative icons from assistive technology; give informative images meaningful alt text and decorative images empty alt text. Supplement graphics and color states with accessible values or other cues. An accessibility tree is not a screen-reader run.
 
 ## Testing
 

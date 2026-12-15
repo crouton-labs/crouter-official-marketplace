@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are choosing or writing a page's colours — palette, accent, neutrals, contrast, OKLCH values — this knowledge should be read because a colour picked by reflex (the indigo default, pure black or white, an accent covering half the screen, meaning carried by hue alone) is what makes a page read as generated or fail contrast.
+when-and-why-to-read: "When picking, reviewing or fixing colours for a page, palette, accent or theme, read this because colour choices default to the same indigo and fail contrast."
 short-form: "Colour: write in OKLCH; four layers (background, text, tinted neutrals, one accent) with numbers; the accent is a signal under 5% unless the page commits to more; contrast numbers; never list; choose for context and fit, avoid the indigo/violet band (hue ~250–320); OKLCH hue points and accents; harmony schemes; archetype, industry and culture maps; palette roles and the Radix 12-step scale; tints and shades; neutrals; colour blindness; output formats; mistakes and a validation checklist."
 rationale: >-
   The four layers, accent coverage, contrast numbers and the never list come from Hallmark's craft reference (github.com/Nutlope/hallmark, MIT), moved here from [[web/frontend/visual-craft]]. Colour strategy, OKLCH hue points, harmony, archetypes, industry and cultural maps, palette roles, tints, neutrals, colour blindness, output formats, mistakes and the checklist are adapted from samber's frontend-design-deslop color-oklch reference (github.com/samber/cc-skills, MIT); its 60-30-10 rule, combinations-and-proportions section and market-research methods were dropped because Hallmark's coverage levels state the proportions with numbers. Neighbours own: the dark theme [[web/frontend/dark-mode]]; chart colour [[web/frontend/data-viz]]; colour tokens and their layers [[web/frontend/design-tokens]]; WCAG criteria beyond colour [[web/frontend/accessibility]]; a real brand's colours [[web/frontend/imagery]].
@@ -100,14 +100,6 @@ Useful when the brand has a clear archetype.
 | Jester    | bright, playful, multi-color           | fun, spontaneity       |
 | Everyman  | earthy, accessible, blue, green        | belonging, reliability |
 
-### Industry conventions
-
-- Tech and finance: blue (trust, competence). Users: IBM, Chase, LinkedIn. Differentiate with purple (Twitch), green (Robinhood), magenta (T-Mobile).
-- Healthcare and wellness: blue (trust), green (calm, less eye strain). Cool colors reduce anxiety.
-- Food and beverage: red, yellow, orange (appetite, energy, urgency). Users: McDonald's, Coca-Cola.
-- Luxury and premium: black, gold, deep navy, white. Restrained palettes, metallic accents, less is more.
-- Eco and sustainability: green, earth tones, natural neutrals. Users: Whole Foods, Patagonia. Meeting a convention buys instant legibility; breaking it with fit buys recognition.
-
 ### Cultural considerations
 
 Meanings vary across cultures; research target markets and adapt.
@@ -123,8 +115,6 @@ Meanings vary across cultures; research target markets and adapt.
 | Purple | royalty, luxury          | wealth, nobility | wealth          |
 
 ## OKLCH primer and hue points
-
-Author in OKLCH because it is perceptually uniform: lightness matches perceived brightness, scale steps come out even without manual correction, and gradients avoid gray dead-zones. Format `oklch(L C H)`: L 0 to 1, C 0 to about 0.37 (sRGB max, P3 about 0.4), H 0 to 360.
 
 - **Hue points**: red ~20, orange ~40, yellow ~90, green ~140, teal ~195, blue ~220, purple ~320.
 - **Accents far from indigo**: orange `oklch(0.70 0.19 40)`, brick `oklch(0.53 0.15 30)`, crimson `oklch(0.64 0.22 0.6)`, grass `oklch(0.65 0.14 145)`, teal `oklch(0.70 0.12 195)`, amber `oklch(0.835 0.146 86)`.

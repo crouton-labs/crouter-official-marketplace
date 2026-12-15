@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When debugging frontend issues across component hierarchy, state, or rendering — or when a UI edit you made isn't showing up in the browser — this knowledge should be read because a frontend-specific diagnosis loop narrows root causes faster and avoids compounding the bug with speculative CSS, state, or rendering fixes.
+when-and-why-to-read: "When a frontend bug involves a wrong layout, style, z-index, state, hydration mismatch or an edit that does not show up in the browser, read this because guessing wastes cycles on the wrong cause."
 short-form: Frontend diagnosis loop — component hierarchy, style overrides, layout, state, and the edit-not-showing-up checks.
 ---
 
@@ -17,10 +17,6 @@ Check: all imports, parent wrappers, prop passing, conditional rendering, contex
 3. Import order (later wins)
 4. shadcn/component library defaults being overridden
 5. className merging issues with `cn()`
-
-## Layout
-
-Start from outermost container, check each level's display mode. Common culprits: `overflow: hidden`, flex-shrink/grow, absolute without relative parent, `height: 100%` without parent height.
 
 ## State
 

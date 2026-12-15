@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are reviewing interface usability, planning user flows, evaluating a design against heuristics, or applying UX methodology to a web, mobile, CLI, or AI product, this knowledge should be read because interface friction gets caught before implementation and UX judgment stays consistent across surfaces.
+when-and-why-to-read: "When judging or justifying a UI decision against usability heuristics or laws (Nielsen, Gestalt, Fitts, Hick) or designing oversight of autonomous agents, read this because opinion is weak."
 short-form: UX principles, heuristics, and evaluation frameworks for any product — web, mobile, CLI, or AI — visual hierarchy, Gestalt, CRAP, Tufte's data-ink, Fitts, Hick, Jakob, Tesler and Miller, plus the oversight patterns for autonomous systems.
 rationale: >-
   The visual hierarchy, CRAP, data-ink, Jakob/Tesler/Miller and "how these map to slop" sections, and the Gestalt and Norman additions, are adapted from samber's frontend-design-deslop design-theory reference (github.com/samber/cc-skills, MIT). This document owns usability heuristics and the perception and interaction laws; the checklist of generated-looking tells is [[web/frontend/ai-tells]]; chart drawing is [[web/frontend/data-viz]].
@@ -60,46 +60,17 @@ Source: Nielsen Norman Group (1994, updated 2024).
 
 Six concepts from *The Design of Everyday Things*. These apply to physical and digital products alike.
 
-- **Affordances** — What actions does the object/interface make possible? A button affords pressing. A text field affords typing. What does your interface afford that users don't realize?
-- **Signifiers** — Cues that indicate where and how to act. Affordances exist whether visible or not; signifiers make them discoverable. Underlines on links. Hover cursors. Placeholder text.
-- **Constraints** — Limitations that guide correct use. Grayed-out buttons prevent invalid actions. Type restrictions on inputs prevent bad data. Good constraints make errors impossible rather than recoverable.
-- **Mappings** — Spatial/logical correspondence between controls and outcomes. A slider that moves left-to-right to adjust a value from low-to-high. Navigation that mirrors information architecture.
-- **Feedback** — Immediate, clear communication of action results. Every action should produce a visible, audible, or tactile response. The gap between action and feedback is where uncertainty lives.
-- **Conceptual models** — The user's internal understanding of how the system works. Design must align with (or carefully reshape) mental models. When the system model and user model diverge, confusion follows.
-
-Norman's later clarification: most of what UI designers casually call "affordances" are really signifiers. The practical rule: interactive elements must signify their interactivity (cursor, contrast, affordance of depth or underline), and the system must give immediate feedback that the action registered.
-
-Flat design that strips all signifiers (no hover, no edge, link-colored-as-body-text) creates discoverability failures: users cannot tell what is clickable. Discoverability and feedback are the two qualities to protect.
-
 ---
 
 ## Shneiderman's 8 Golden Rules
 
 Complements Nielsen — more prescriptive about interaction design.
 
-1. **Strive for consistency** — Consistent sequences for similar situations. Same terminology, consistent layout.
-2. **Seek universal usability** — Accommodate novice to expert. Abbreviations, hidden commands, faster pacing for frequent users.
-3. **Offer informative feedback** — Every action gets a response. Frequent/minor actions: modest. Infrequent/major actions: substantial.
-4. **Design dialogs to yield closure** — Sequences of actions have beginning, middle, end. Give completion feedback.
-5. **Prevent errors** — Design so users cannot make serious errors. Gray out invalid options. Offer confirmation.
-6. **Permit easy reversal of actions** — Encourage exploration by making undo cheap. Reduces anxiety.
-7. **Keep users in control** — Users are initiators, not responders. Avoid surprises, tedious data entry, difficulty getting needed info.
-8. **Reduce short-term memory load** — Humans hold ~4 chunks in working memory. Keep displays simple, consolidate multi-page displays, allow sufficient training time.
-
 ---
 
 ## Gestalt Principles of Visual Perception
 
 How humans group and interpret visual elements. Essential for layout decisions.
-
-- **Proximity** — Elements close together are perceived as related. Spacing is the primary grouping mechanism.
-- **Similarity** — Elements that look alike (color, shape, size) are perceived as related. Consistent styling signals shared function.
-- **Continuity** — The eye follows smooth paths. Aligned elements feel connected even with gaps.
-- **Closure** — The mind completes incomplete shapes. You don't need borders on all sides to define a region.
-- **Figure-ground** — Users distinguish foreground (focus) from background (context). Elevation, contrast, and blur control this.
-- **Common region** — Elements within a shared boundary are grouped. Cards, panels, and containers leverage this. A subtle surface color groups a section more quietly than a 1px border.
-- **Enclosure** — A border or background encloses and separates. Use the lightest enclosure that works; a faint surface beats a hard border beats a heavy shadow.
-- **Pragnanz (simplicity)** — The brain prefers the simplest interpretation. Reduce the number of distinct visual ideas per screen.
 
 Use these to imply structure without drawing boxes, borders, and arrows (which add noise). This is why a well-spaced bento grid reads as organized with no dividers at all. Proximity is stronger than a shared border; breaking similarity deliberately (one differently-styled button) is how you signal "this is the primary action."
 
@@ -118,10 +89,6 @@ Robin Williams' four principles, the most portable checklist in design.
 
 ## Signal vs noise and data-ink (Tufte)
 
-For dashboards, data tools, and any dense interface: maximize the data-ink ratio. Every pixel that is not conveying information is a candidate for removal.
-
-Tufte's targets: erase non-data ink (heavy gridlines, chart borders, backgrounds, 3D effects, redundant labels), erase redundant data-ink, and revise. Concretely:
-
 - Prefer light row separators to heavy table borders
 - Drop chart junk
 - Label directly instead of with a legend when possible
@@ -133,15 +100,11 @@ Density is fine; noise is not. A dense dashboard with a high data-ink ratio read
 
 ## Fitts's Law & Interaction Cost
 
-**Fitts's Law:** Time to reach a target = f(distance / target size). Larger targets closer to the cursor are faster to hit.
-
 **Implications:**
 - Important actions should be large and near the user's current focus
 - Edge/corner positions are effectively infinite size (cursor stops at screen edge)
 - Contextual menus (right-click, long-press) reduce distance to zero
 - Tiny click targets (icon-only buttons, cramped nav items) violate this directly
-
-**Interaction cost** is the total mental and physical effort to complete a task. Every click, scroll, page load, decision, and moment of confusion adds cost. Reduce steps, reduce decisions, reduce context switches.
 
 ---
 
@@ -149,20 +112,9 @@ Density is fine; noise is not. A dense dashboard with a high data-ink ratio read
 
 Decision time increases logarithmically with the number of choices.
 
-**Implications:**
-- Don't present all options at once — progressive disclosure
-- Group and categorize to reduce perceived choices
-- Defaults and recommendations reduce decision burden
-- Search/filter for large option sets
-- Fewer primary actions per screen
-
 ---
 
 ## Jakob's, Tesler's and Miller's laws
-
-- **Jakob's Law**: users spend most of their time on other products, so they expect yours to work like those. Favor convention (logo top-left returns home, cart icon top-right, underlined links, search where search lives) unless novelty buys a real advantage. Avoiding the generated look is not the same as breaking conventions; break the visual median, keep the interaction conventions.
-- **Tesler's Law (conservation of complexity)**: every system has an irreducible amount of complexity. The question is who absorbs it. Push it onto the product (smart defaults, inference) rather than the user (more fields, more decisions).
-- **Miller's Law (7 plus or minus 2)**: working memory is small. Chunk information; do not present long undifferentiated lists or forms. This underwrites grouping, stepped flows, and summary rows.
 
 ---
 
@@ -177,12 +129,6 @@ Naming the violated principle is faster than naming the visual tell: "this secti
 ## Information Architecture Principles
 
 How to organize and label content so users find what they need.
-
-- **Progressive disclosure** — Show only what's needed now. Reveal complexity on demand.
-- **Recognition over recall** — Labels, icons, and previews help users identify without remembering.
-- **Appropriate mental models** — Navigation structure should match how users think about the domain, not how the system is built.
-- **Front doors** — Users arrive from anywhere (search, links, bookmarks). Every page should orient the user.
-- **Hierarchy** — Most important content/actions get the most visual prominence. Hierarchy of size, color, position, contrast.
 
 ---
 

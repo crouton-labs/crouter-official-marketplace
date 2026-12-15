@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When an extension misbehaves or you are testing it, this knowledge should be read because DevTools keeps the service worker alive, hiding termination bugs, and common MV3 error messages have specific known causes.
+when-and-why-to-read: "When a Chrome extension fails with an error message, a dead service worker or odd behaviour, or before shipping one, read this because debugging each context blind wastes hours."
 short-form: "Extension debugging: DevTools per context, testing service worker termination, common error messages and fixes, the top MV3 mistakes."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/debugging-mistakes.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -31,8 +31,6 @@ Each extension context has its own DevTools instance:
 | Offscreen document | chrome://extensions → "Inspect views: offscreen.html" |
 
 ### Content script debugging tips
-
-Content script console logs appear in the PAGE's DevTools console, not the extension's. Filter by your extension name or use `console.log('[MyExt]', ...)` prefix.
 
 In Sources panel: look under "Content scripts" folder to set breakpoints.
 
@@ -122,10 +120,6 @@ try {
 }
 ```
 
-### "Cannot access contents of url ... Extension manifest must request permission."
-
-**Cause**: missing host_permissions for the target URL. **Fix**: add the origin to `host_permissions` or `optional_host_permissions`.
-
 ### "Service worker registration failed."
 
 **Causes**:
@@ -134,8 +128,6 @@ try {
 2. Import of a nonexistent module
 3. Top-level await with incorrect module config
 4. Missing `"type": "module"` when using `import` statements
-
-**Fix**: check the error details in chrome://extensions. Fix syntax errors. Ensure `"type": "module"` is set if using ES imports.
 
 ## 4. The top 10 MV3 mistakes
 
@@ -170,10 +162,6 @@ Slows CWS review, scares users. Use activeTab + optional_permissions.
 ### 8. Not handling content script orphaning
 
 After extension update, old content scripts lose chrome.runtime. Always check `chrome.runtime?.id` and show a refresh prompt.
-
-### 9. Confusing CORS and CSP
-
-CORS is server-side (who can read responses). CSP is page-side (what can connect). Content scripts are subject to both. Service worker bypasses both with host_permissions.
 
 ### 10. Using eval() or loading remote code
 
@@ -281,8 +269,6 @@ await popupPage.goto(`chrome-extension://${extensionId}/popup.html`);
 ```
 
 ### Unit testing shared code
-
-Shared utilities (message types, storage helpers, pure functions) can be tested with any standard test runner (Vitest, Jest) without a browser:
 
 ```typescript
 // shared/utils.test.ts

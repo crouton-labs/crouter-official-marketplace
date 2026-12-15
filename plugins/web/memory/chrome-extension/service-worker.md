@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you write extension background logic, this knowledge should be read because the MV3 service worker terminates after 30s idle, so in-memory state, late-registered listeners and long timers silently break.
+when-and-why-to-read: "When writing or debugging a Chrome MV3 service worker (lost state, alarms, listeners, OAuth, it stops running), read this because it dies silently and drops work."
 short-form: "MV3 service worker: lifecycle and termination, top-level listener registration, state persistence, alarms, events, identity/OAuth."
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension, references/service-worker.md. Architecture and routing live in [[web/chrome-extension/overview]].
@@ -36,13 +36,6 @@ The service worker is Chrome's replacement for MV2's persistent background page.
 ### What resets the 30s idle timer (Chrome 110+)
 
 Any chrome._ API call or event: `onMessage`, `onAlarm`, `onClicked`, `tabs.onUpdated`, `webNavigation._`, etc. Also: active `fetch()`, WebSocket messages (Chrome 116+), native messaging host communication (Chrome 105+).
-
-### What does NOT keep it alive
-
-- `setTimeout`/`setInterval` - these are **cancelled** on termination
-- Global variables - reset to `undefined` on restart
-- Promises that haven't resolved - **lost**
-- `localStorage`/`sessionStorage` - **do not exist** in service workers
 
 ### What's lost on termination
 
@@ -104,8 +97,6 @@ chrome.runtime.onMessage.addListener(handleMessage);
 ## 3. State management patterns
 
 ### Use chrome.storage.session for ephemeral state
-
-`chrome.storage.session` persists across SW restarts but clears on browser close. Perfect for auth tokens, computed caches, in-progress operations.
 
 ```typescript
 // Initialize access for content scripts (call once at top level)

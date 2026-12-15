@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are writing the CSS for a page or component a person will see — choosing fonts, a type scale, colours, spacing, separators, shadows, or animation timing — this knowledge should be read because each of these has a known good range in numbers, and a value guessed outside it (inherited 1.2 leading, a pure white card, a 300ms ease on everything, Inter as the display face) is what makes a page look unfinished or generated.
+when-and-why-to-read: "When tuning spacing, shadows, borders, radii, alignment, z-index or layout geometry of a built page, read this because eyeballed values look off at real scale."
 short-form: "Visual craft in numbers (type and colour now in typography and color): a fixed spacing scale and separators in order (space, hairline, tinted area, card); one shadow (or a shadow-as-border), image outlines, concentric radii, eight z levels; layout geometry (one gap per sibling group, proximity ladder, alignment keylines, centering by ink in small controls, optical alignment, breathing room, failure catalogue); composition (grids, bento, asymmetry, whitespace, scanning, density, tells); motion only on transform and opacity at 120/220/420ms with one reveal per page."
 rationale: >-
   Adapted from Hallmark's craft reference (github.com/Nutlope/hallmark, MIT), with its tooling, tokens and theme system removed; its type, font and colour sections moved to [[web/frontend/typography]] and [[web/frontend/color]]. Concentric radius, optical alignment, shadows instead of borders and image outlines come from make-interfaces-feel-better's surfaces reference (github.com/jakubkrehel/make-interfaces-feel-better, MIT); layout geometry from better-design's layout-geometry reference (github.com/Moddingflow/better-design, MIT), with its game-engine notes and layout-check script removed; spacing by relationship and composition from samber's frontend-design-deslop layout reference (github.com/samber/cc-skills, MIT). Neighbouring documents own the adjacent topics: [[web/frontend/visual-design]] the visual direction and the rule against invented facts; [[web/frontend/marketing-pages]] the size roles, section spacing, hero layouts, copy and section openings; [[web/frontend/states-and-interactions]] controls, inputs, focus rings, tooltips and menus; [[web/frontend/responsive]] breakpoints and overflow; [[web/frontend/dark-mode]], [[web/frontend/data-viz]], [[web/frontend/scroll-animation]] and [[web/frontend/imagery]] their own topics.
@@ -237,13 +237,9 @@ Some icons have uneven visual weight. The best fix is adjusting the SVG directly
 
 ### Grids: 12-column, modular, bento
 
-The 12-column grid is the workhorse because 12 divides into halves, thirds, quarters, and sixths. Primary content spans 6 to 8 columns, secondary 3 to 4. Establish a max content width and consistent gutters, then compose within them.
-
 Bento grids (modular blocks of varying size, named after the compartmentalized Japanese lunchbox) are strong for showcasing diverse content (feature sets, dashboards, capability overviews) because Gestalt proximity and similarity make uneven blocks read as one organized whole, and they restack cleanly on mobile. Popularized by Apple product pages and Linear.
 
 Caution: bento-everything is now itself a 2025 to 2026 tell — use it when content genuinely varies in size and importance, not as the default container for three equal features.
-
-Modular and Swiss grids treat the grid itself as the visible structure: columns, baseline rhythm, and alignment are the design.
 
 ### Asymmetry and editorial composition
 
@@ -262,8 +258,6 @@ Macro whitespace (between sections, around the page) sets the calm; micro whites
 ### Scanning patterns and placement
 
 Eyes scan predictably. For text-heavy pages, the F-pattern: users read the top line, scan down the left edge, and dip right occasionally, so put the most important words at the start of headings and left-align body.
-
-For sparse, visual pages (landing, hero), the Z-pattern: top-left brand, top-right action, diagonal to the value proposition, then to the primary CTA bottom-right. Most critical content goes top-left; the primary CTA sits along the natural path.
 
 On dashboards, the most important metric goes top-left and the layout follows the decision the view supports.
 
