@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you are proposing a migration, refactor, or replacement of an existing path, this preference should be read because an indefinite coexistence layer preserves two contracts and leaves future maintainers unable to tell which path is authoritative.
+when-and-why-to-read: When proposing a migration, refactor or replacement of an existing path, read this because a lasting coexistence layer leaves two contracts to maintain.
 short-form: Replace and delete the old path; justify compatibility from real live consumers and give every bridge a deletion condition.
 ---
 

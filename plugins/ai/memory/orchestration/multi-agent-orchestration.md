@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are building multi-agent LLM workflows — designing an orchestrator, coordinating parallel agents, splitting tasks across agents, or debugging multi-agent failures — this skill should be read because it covers the orchestration patterns and failure handling those systems need.
+when-and-why-to-read: When building a multi-agent workflow, designing an orchestrator, splitting tasks across parallel agents or debugging multi-agent failures, read this because a wrong design is costly.
 short-form: Design multi-agent LLM systems — orchestrator patterns, parallel coordination, pipelines, hierarchical delegation, failure handling.
 rationale: >-
   Agents applied this guide's multi-lens and critic-loop examples as a default software workflow, producing review-of-review chains and repeated fresh validators even after a settled report. The guide must distinguish parallel evidence production from duplicated confidence-seeking.
@@ -26,13 +26,6 @@ Use multi-agent when the task has genuine parallelism — independent subtasks t
 The economic case requires high-value tasks. Multi-agent token cost runs ~15x higher than single-agent chat. [Anthropic (2025) — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 
 ## When Multi-Agent Hurts
-
-Don't use multi-agent for:
-
-- **Sequential tasks with shared reasoning state** — planning, feature design, anything where step N depends on step N-1's reasoning
-- **Simple, well-scoped tasks** — a single agent doesn't need coordination overhead
-- **High file overlap** — agents touching the same files will conflict
-- **Tasks where single-agent already hits ~45%+ accuracy** — above this threshold, adding agents yields diminishing or negative returns [Google Research (2025)](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)
 
 Independent multi-agent systems without orchestrator validation **amplify errors 17.2x**. Centralized systems with orchestrators contain this to 4.4x. [Google Research (2025)](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)
 

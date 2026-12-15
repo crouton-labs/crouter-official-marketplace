@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are writing any prompt, whether a one-off task, a long-document or tool workflow, or a system prompt, agent, mode, skill, or command, this skill should be read because it gives both the architecture (the zones, tone registers, escalation ladder, subtract-before-you-add) and the craft (positive framing, motivation, examples, quality modifiers) that make prompts clear, reliable, and maintainable.
+when-and-why-to-read: When writing or rewriting any prompt, system prompt, agent, mode, skill or command, read this because a prompt written from instinct usually needs redoing.
 short-form: Writing effective prompts — the zones, tone registers, escalation ladder, subtract-before-you-add, positive framing, the why, examples, and quality modifiers. Pairs with prompting-effectively-reference for worked examples and the full deep-dive.
 ---
 # Writing Effective Prompts
@@ -127,8 +127,6 @@ The model produces what you describe. "Don't do X" requires the model to represe
 - Tool use: "don't call this tool unnecessarily" → "call this tool when you see X, Y, or Z"
 - Behavioral guidance: "don't be sycophantic" → "open with the answer, not a compliment"
 
-Concrete positive instructions outperform abstract negative ones, especially in long prompts where any single rule's attention weight is diluted by surrounding context. If you find yourself writing a "don't," ask what the corresponding "do" is — that's usually the better instruction.
-
 ## Context & Motivation
 
 Explain *why* an instruction exists. The model generalizes from the reason to cases you didn't enumerate — a bare rule only covers what it literally says.
@@ -226,8 +224,6 @@ Both patterns beat "use the tool when appropriate" because they give the model c
 ## Procedures vs Constraints
 
 Choose the right structure for the guidance you're giving. Neither is inherently better.
-
-**Use procedures when** the order genuinely matters — steps that must happen in sequence, every time, or the outcome breaks. A deployment checklist, a multi-stage data pipeline, a protocol with dependencies between steps. If step 3 can't happen before step 2, that's a procedure.
 
 ```
 1. Run the test suite

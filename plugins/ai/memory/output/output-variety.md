@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are building a system that calls an LLM in a loop and the outputs feel samey or cliché — personality lines, commentary, names, any repeated creative text — this skill should be read because it gives techniques for varied, non-repetitive generation.
+when-and-why-to-read: When repeated LLM calls give samey or cliché outputs like personality lines, commentary or names, read this because improvised fixes rarely work.
 short-form: Get varied, non-repetitive outputs from repeated LLM calls — sampling, negative examples, anti-repetition techniques.
 ---
 

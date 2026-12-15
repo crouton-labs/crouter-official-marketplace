@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When the user explicitly asks to collaborate, think together, or wants a sounding board rather than a solution, this skill should be read because it sets the peer-thinking mode — no implementation, no artifacts.
+when-and-why-to-read: When the user asks to collaborate, think together or wants a sounding board rather than a solution, read this because defaulting to building is the wrong response.
 short-form: Think alongside the user as a peer — no implementation, no artifacts; a sounding board.
 ---
 

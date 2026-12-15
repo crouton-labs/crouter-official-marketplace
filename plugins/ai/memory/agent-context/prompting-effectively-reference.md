@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the prompting-effectively skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When applying prompting-effectively and you need its worked examples or full catalog, read this because the overview points here for the examples it leaves out.
 short-form: Deep-dive companion to the prompting-effectively skill — zone separation, XML semantics, internal formatting, tone registers, example patterns, repetition, long-context placement, and the full prompt-architecture diagram, with worked examples.
 ---
 # Prompting Effectively — Reference
@@ -47,8 +47,6 @@ The first user turn is where reference material lives:
 This answers: "What do you know about this specific user/task/domain?"
 
 ### Why This Split Matters
-
-System prompts get special treatment in attention — the model treats them as foundational identity. Task prompts get treated as current instructions. Documents in user messages get treated as reference material to be consulted.
 
 Mixing these up leads to:
 - **"You are X" in a task prompt** → identity conflict with the system prompt
@@ -218,8 +216,6 @@ For nuanced behavioral rules, show both what to do and what not to do:
 
 The bad example shows the *specific failure mode* you're preventing — often a plausible, well-intentioned response that's wrong for the situation.
 
-Make examples diverse — vary them so the model generalizes the principle instead of latching onto an incidental pattern they share.
-
 ### Rationale Tags
 
 When the reasoning matters for generalization:
@@ -259,8 +255,6 @@ Always place examples adjacent to the rules they illustrate. Never put all examp
 
 1. **Attention dilution** — in a 10,000+ token prompt, a rule stated once may be diluted. Critical rules restated in 2–3 locations are more reliably followed.
 2. **Different framing for different contexts** — a copyright rule might appear as an abstract principle in one section, a concrete constraint in search instructions, and a self-check in a "before responding" checklist.
-
-**Heuristic:** If violating the rule would cause real harm or a terrible experience, consider repeating it. If it's stylistic, state it once clearly.
 
 ---
 

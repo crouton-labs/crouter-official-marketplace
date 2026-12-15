@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are creating function-calling / MCP tools an LLM invokes as structured tool-calls — writing descriptions, parameter schemas, or error messages — or debugging why a model calls the wrong tool, this skill should be read because it gives the tool-interface design rules that make models select and call tools correctly.
+when-and-why-to-read: When creating function-calling or MCP tools an LLM invokes, writing descriptions, schemas or error messages, or debugging a wrong tool call, read this because model behavior depends on that text.
 short-form: Design structured tool-call (function-calling / MCP) interfaces — descriptions, schemas, error messages, granularity, composition.
 ---
 
@@ -46,10 +46,6 @@ The bad description leaves the model guessing about scope. The good one eliminat
 **Aim for 3-4 sentences minimum** for any non-trivial tool. Include what the tool does NOT return. Anthropic's guidance: "Describe your tool to a new hire on your team" — make implicit context explicit.
 
 ## Parameter Design
-
-Parameters are the model's interface to the tool's internals. Every naming and typing decision affects whether the model fills them correctly.
-
-**Use semantic names.** `user_id` not `user`. `departure_date` not `date`. `timeout_seconds` not `tmo`. The model infers meaning from names — terse or abbreviated names increase hallucination risk. Anthropic found that resolving UUIDs to human-readable names "significantly improves Claude's precision in retrieval tasks."
 
 **Prefer enums over free-text for closed domains.** When valid values are bounded, enums eliminate hallucination for that parameter. `"unit": { "enum": ["celsius", "fahrenheit"] }` prevents the model from passing `"c"`, `"C"`, or `"degrees_c"`.
 
@@ -98,8 +94,6 @@ The central question: one tool that does many things, or many tools that do one 
 
 2. **Workflow consolidation** — merge multi-step workflows into single composite tools that execute multiple operations internally (e.g., `schedule_meeting` that handles availability lookup + calendar creation internally). Reduces orchestration burden and eliminates intermediate context waste.
 
-**When to split:** description requires "and" or "/", parameters are only relevant for some operations, different operations return incompatible schemas, or the tool name can't clearly describe all operations.
-
 **The action-parameter trap.** Combining unrelated operations under one tool name with an `action` parameter creates overly complex schemas where different actions need different parameters. The description can never be precise. Split it unless the operations truly share all parameters.
 
 ## Tool Count and Accuracy
@@ -111,8 +105,6 @@ Each additional tool in the context window is a decision the model must make abo
 - **100+ tools**: Requires mitigation — tool search, deferred loading, routing layers
 
 For large tool sets, use Anthropic's deferred loading (`defer_loading`) — tools not loaded into context initially, retrieved by a search tool when needed. This is incompatible with `input_examples`.
-
-**The quality/quantity tradeoff is real.** Anthropic's official guidance: "More tools don't always lead to better outcomes." Ten well-described tools outperform fifty vague ones.
 
 ## Composition
 

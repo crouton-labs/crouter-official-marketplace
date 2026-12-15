@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When writing or evaluating requirements, this knowledge should be read because implementation and validation need one complete behavioral contract rather than behavior scattered across design prose or silently filled in by the planner.
+when-and-why-to-read: When writing or evaluating requirements, read this because implementation and validation need one complete behavioral contract, not behavior scattered across prose.
 short-form: Write complete, atomic, observable, testable requirements; use formal templates only when they make a conditional behavior clearer.
 rationale: The requirements persona made EARS mandatory and omitted behavior already stated by the design, which could produce a gap list instead of the complete behavioral contract downstream work needs.
 surfaces:

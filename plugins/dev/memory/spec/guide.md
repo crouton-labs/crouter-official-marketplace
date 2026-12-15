@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When exploring, eliciting, or writing a specification, this knowledge should be read because the outcome has to be developed with the user before it is pinned down, and downstream design and planning then need it settled without avoidable questions.
+when-and-why-to-read: When exploring, eliciting or writing a specification, read this because a spec written without it builds the wrong thing downstream.
 short-form: Explore openly with the user, converge on what they chose, then write a right-sized behavioral contract per the shared artifact rules.
 rationale: >-
   Spec writers converged too early — one interpretation reflected back, questions minimized, elicitation stopped as soon as no answer would change the contract — so the agent transcribed the request instead of developing it. Specs touching code also drew their scope from a guess at the blast radius rather than exploration evidence. The dimensions list and finished bar are deliberately absent here — [[dev/artifacts/spec]] owns them at writing time; the scope-expansion ask and style line are absent because [[dev/artifacts]] owns them once.

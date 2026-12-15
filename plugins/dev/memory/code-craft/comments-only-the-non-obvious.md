@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you are writing a code comment, deleting a surface that comments elsewhere still name, or working in a file whose comments are already long, this preference should be read because comment prose that narrates the code reads as noise and a comment naming removed code teaches a dead API to whoever reads it next.
+when-and-why-to-read: When writing a code comment, deleting a surface that comments elsewhere still name, or working in a file with long comments, read this because comments you add can cost the next reader.
 short-form: Comment only the non-obvious, in as few words as possible, describing current state only — and prune bloat wherever you find it.
 ---
 

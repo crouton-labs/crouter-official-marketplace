@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you must judge whether an agent-driven CLI actually follows the house CLI-design rules — its subcommand tree, `-h` disclosure, stdout/stderr split, exit codes, or error shapes — this workflow should be read because the rules it checks are semantic (rubric quality, redundancy leakage, progressive disclosure) and a mechanical linter cannot see them, so the review runs as an agent that reads the help tree against the spec and returns severity-rated findings.
+when-and-why-to-read: When running /ai:cli-review or asked to judge whether an agent-driven CLI follows the house rules, read this because ad hoc reviews skip checks and rate findings inconsistently.
 short-form: Walk a target CLI's `-h` tree and critique it against the house CLI-design corpus, returning severity-rated findings that each cite the principle, quote the offending output, and propose the fix.
 slash: true
 rationale: The three CLI-design corpus docs encode rules a linter cannot enforce — whether a rubric discriminates, whether a fact leaks across tiers, whether disclosure is withheld structurally rather than by instruction. Silas approved shipping the check as an agent workflow (2026) rather than a mechanical linter for exactly that reason.

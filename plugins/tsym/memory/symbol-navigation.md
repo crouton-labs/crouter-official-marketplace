@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are about to grep for where something is declared, who calls it, or what would break if you changed it, this knowledge should be read because the compiler already has the exact answer and a text match over a name gives you a different, less reliable one.
+when-and-why-to-read: When about to grep for where something is declared, who calls it or what breaks if it changes in TypeScript, read this because text search answers these less exactly than the compiler.
 short-form: Run `crtr tsym -h` before grepping for a symbol.
 surfaces:
   - on: command

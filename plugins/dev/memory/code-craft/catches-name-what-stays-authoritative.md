@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you are writing or reviewing a catch block, retry loop, or path documented as best-effort, this preference should be read because a failure converted into an ordinary success value can produce incorrect behavior with no remaining evidence of its cause.
+when-and-why-to-read: When writing or reviewing a catch block, retry loop or best-effort path, read this because turning a failure into an ordinary success value can hide real faults.
 short-form: A catch is sound only when something else stays authoritative and the caller can distinguish failure from success.
 ---
 

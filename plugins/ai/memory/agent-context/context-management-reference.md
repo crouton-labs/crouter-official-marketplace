@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the context-management skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When implementing context management and you need code, token splits or citations for budgeting, caching, RAG or compression, read this because the overview has no implementation detail.
 short-form: Deep-dive companion to the context-management skill — worked examples and the full catalog the skill body points to.
 ---
 # Context Management Reference

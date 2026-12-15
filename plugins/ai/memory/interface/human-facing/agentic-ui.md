@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are building or reviewing the UI an agent presents to a human — surface choice, streaming, reasoning disclosure, tool-call legibility, review gates, steering — this skill should be read because it catalogs the interface patterns for surfacing agent work, web or terminal.
+when-and-why-to-read: When building or reviewing the UI an agent presents to a human (streaming, reasoning display, tool-call visibility, approvals, steering), read this because unguided agent UIs repeat known failures.
 short-form: Interface patterns for surfacing agent work to a human — surface choice, streaming, legibility, review gates, steering (web + TUI).
 ---
 

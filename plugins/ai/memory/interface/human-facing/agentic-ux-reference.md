@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the agentic-ux skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When working on agentic UX and you need the autonomy ladder, usability metrics, the 18 interaction guidelines or the tension table, read this because the playbook only summarizes them.
 short-form: Deep-dive companion to the agentic-ux skill — worked examples and the full catalog the skill body points to.
 ---
 # Agentic UX — reference

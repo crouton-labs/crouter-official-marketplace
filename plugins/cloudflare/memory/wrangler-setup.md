@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you need to build, run locally, or deploy a Cloudflare Worker or Pages project, or manage its bindings (KV, R2, D1, secrets) and logs, this doc should be read because it is the end-to-end Wrangler setup — install, auth (interactive vs headless), scaffold, dev, deploy, config — with the commands that actually work.
+when-and-why-to-read: When building, running locally or deploying a Cloudflare Worker or Pages project, or managing its bindings, secrets and logs, read this because setup details differ from other platforms.
 short-form: Wrangler end-to-end — install, auth (login vs CLOUDFLARE_API_TOKEN), scaffold with C3, local development and deployment, wrangler.jsonc config and bindings.
 surfaces:
   - on: command
@@ -63,8 +63,6 @@ npx wrangler versions deploy <version-id>@<percentage>  # send that version a sh
   "d1_databases":   [{ "binding": "DB",  "database_id": "<id>" }]
 }
 ```
-
-Bindings show up on the `env` object inside the Worker. Manage the backing resources with subcommands: `wrangler kv …`, `wrangler r2 …`, `wrangler d1 …`. **Secrets** (not plaintext `vars`) go in with `wrangler secret put <NAME>`.
 
 ## Discovering any command
 

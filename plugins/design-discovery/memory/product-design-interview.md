@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When the user has product-design questions, wants to figure out how a product or feature should feel, or says "grill me" about the product, this skill should be read because it runs a Socratic, human-led interview to shape the ideal product experience.
+when-and-why-to-read: When the user has product-design questions, wants to work out how a product or feature should feel, or says 'grill me' on the product, read this because an improvised interview stays shallow.
 short-form: Socratic human-led interview to shape the ideal product experience (not technical design).
 gate:
   kind:

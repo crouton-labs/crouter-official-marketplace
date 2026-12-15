@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a branch is ready to become or update a pull request, this knowledge should be read because it keeps the branch reviewable, current with its target, and safely watched until CI and review work settle.
+when-and-why-to-read: When a branch is ready to become or update a pull request, read this because skipped steps leave the PR stale against its target or unwatched through CI and review.
 short-form: Prepare an owned branch, rebase it linearly, prove repository CI parity, open a reviewer-facing PR, watch it until ready, and merge only when repository or user policy grants approval.
 slash: true
 surfaces:

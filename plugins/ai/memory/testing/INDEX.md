@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are testing code that AI agents write — designing the feedback loop, planning a suite, or auditing agent-written tests you don't trust — open this dir because it holds the agent-testing strategy, harness, and adversarial-review playbooks.
+when-and-why-to-read: When testing code that AI agents write, such as designing the feedback loop, planning a suite or auditing agent-written tests, open this dir because it routes to the right guide.
 short-form: Testing for agent-written code — strategy, harness/feedback loop, and adversarial test-review pitfalls.
 ---
 

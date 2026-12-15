@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the eval-and-quality-gates skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When implementing LLM evals and you need promptfoo configs, judge code, Zod validation or golden-set management, read this because the guide has no code.
 short-form: Deep-dive companion to the eval-and-quality-gates skill — worked examples and the full catalog the skill body points to.
 ---
 # Eval and Quality Gates Reference
@@ -399,13 +399,6 @@ From Zheng et al. (2023) and the CALM framework (2024):
 
 **Summarization:**
 - NLI-based factual consistency. Reference-based approaches requiring gold summaries are impractical at scale.
-
-**Code generation:**
-- pass@k: generate k completions, check if any pass tests. Tests functional correctness, not text similarity.
-- LLM judges caught 80-85% of inserted bugs in CriticGPT evaluation.
-
-**Classification / extraction:**
-- Precision, recall, F1, ROC-AUC. Examine predicted probability distributions — class separation before deployment.
 
 **Translation:**
 - COMET, chrF. BLEU was bottom of WMT22 and WMT23 leaderboards.

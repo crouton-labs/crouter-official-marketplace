@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are about to write or revise a memory under a repository's arch/, patterns/, or product/ tree, this knowledge should be read because docs written without it get cut or rewritten at review, and per-author drift destroys the predictable shape that lets a reader skim any slice the same way.
+when-and-why-to-read: When writing or revising a memory under a repository's arch/, patterns/ or product/ tree, read this because documents written without it get cut or rewritten at review.
 short-form: "Section shapes for slice/product/pattern memories + the inclusion bar: every sentence must surprise an agent."
 ---
 

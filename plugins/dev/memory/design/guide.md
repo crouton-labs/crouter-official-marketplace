@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When designing the structure of a change, this knowledge should be read because the decisions closed here are the expensive ones, and closing them on evidence rather than plausibility is what lets planning and implementation proceed without rework.
+when-and-why-to-read: When designing the structure of a change, read this because the decisions you close here are the expensive ones and building starts from them.
 short-form: Ground the design in exploration evidence, spike the risky bets, weigh decisions by reversibility, and give a consequential design one absence-hunting review.
 rationale: >-
   Designers drew constraints from an assumed blast radius, deliberated equally over reversible and one-way decisions, recorded risky bets as settled choices without proving them, and self-reviewed — so absences (the existing system a design ignored) survived to implementation. The section template and design styles are deliberately absent here — [[dev/artifacts/design]] owns them at writing time; the scope rule and style line are absent because [[dev/artifacts]] owns them once.

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a change you are landing alters the flow, ownership, or invariants of a system covered by an arch/, patterns/, or product/ memory, this knowledge should be read because a covered doc left stale keeps steering every future reader toward the shape the code no longer has — worse than no doc at all.
+when-and-why-to-read: When your change alters the flow, ownership or invariants of a system covered by an arch/, patterns/ or product/ memory, read this because a stale memory misleads later agents.
 short-form: Update the covered slice in the same pass as the code change; rewrite in place; the bar for a new slice is a distinct read trigger plus a topic 2–3 files cannot answer.
 ---
 

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When an agent invokes /dev:spec to pause work and settle what a request should become, this knowledge should be read because the outcome gets developed with the user before it is pinned down, and the work can then resume from settled intent.
+when-and-why-to-read: When an agent invokes /dev:spec to pin down what a request should become before design, read this because the entry command sets how the spec is made.
 short-form: "Pause to explore the outcome with the user and write one right-sized specification, then stop."
 slash: true
 rationale: >-

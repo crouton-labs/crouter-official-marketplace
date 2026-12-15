@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When a pull request title or body is about to be written or revised, this knowledge should be read because the reviewer should be able to judge intent, behavioral scope, and release risk without reconstructing the author's reasoning from the diff.
+when-and-why-to-read: When a pull request title or body is about to be written or revised, read this because reviewers must judge intent, scope and risk without reconstructing the change.
 short-form: Write a human-readable behavioral title, then map Why, grouped Changes, and only the review notes this PR needs.
 surfaces:
   - on: memory-read

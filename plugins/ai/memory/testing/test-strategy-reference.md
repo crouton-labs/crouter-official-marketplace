@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are applying the test-strategy skill and follow its pointers to worked examples, the full catalog, or the annotated reference, this reference should be read because it holds the deep-dive material the skill body links to.
+when-and-why-to-read: When applying test-strategy and you need per-task test defaults, audit anti-pattern greps, mutation testing tools or property-test prompts, read this because the strategy has no lookup tables.
 short-form: Deep-dive companion to the test-strategy skill — worked examples and the full catalog the skill body points to.
 ---
 # test-strategy — reference

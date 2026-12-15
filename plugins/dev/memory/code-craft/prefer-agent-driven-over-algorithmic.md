@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you are choosing between agent judgment and a deterministic mechanism for open-ended work, or structuring one agent's output for another agent, this preference should be read because rigid control flow can prematurely collapse choices the receiving agent is equipped to judge in context.
+when-and-why-to-read: When choosing between agent judgment and a deterministic mechanism for open-ended work, or structuring one agent's output for another agent, read this because the default choice is often wrong.
 short-form: Use agent judgment and loose prose for open-ended agent work; reserve rigid schemas for code consumers and hard invariants.
 ---
 

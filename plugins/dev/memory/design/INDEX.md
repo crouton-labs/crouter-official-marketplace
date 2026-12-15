@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When an agent invokes /dev:design to pause work and settle the structure of a change, this knowledge should be read because implementation can then build against closed decisions instead of re-deciding architecture mid-edit.
+when-and-why-to-read: When the /dev:design command is invoked to settle a change's structure, read this because designing without its entry steps skips the expected process.
 short-form: "Pause to write one right-sized design, then stop."
 slash: true
 rationale: >-

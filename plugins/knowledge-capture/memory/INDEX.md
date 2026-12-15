@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When the user wants to think together, capture knowledge, or extract lessons from a session — collaborate, interview, breakthrough ideas, or save takeaways — open this dir because it holds those knowledge-capture skills.
+when-and-why-to-read: When the user wants to think together, capture knowledge or extract lessons from a session, open this dir because it routes to the matching mode.
 short-form: Knowledge-capture skills — collaborate, interview, epiphany (breakthrough), and learn (session takeaways).
 surfaces:
   - on: boot

@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are asked to verify a PR, confirm a fix, manually test a change, or validate local work before pushing, this knowledge should be read because integration failures that static checks and code inspection cannot see get caught before the change is declared working.
+when-and-why-to-read: When asked to verify a PR, confirm a fix, manually test a change or validate local work before pushing, read this because static checks and code reading miss integration failures.
 short-form: Verify a change by running the app and observing behavior at the surface a user meets — not by re-running tests, typechecks, or the function in isolation.
 ---
 

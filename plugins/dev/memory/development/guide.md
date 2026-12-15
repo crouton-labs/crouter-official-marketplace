@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When shaping or reshaping a build roadmap — choosing a development style, choosing the order of units to hand out, or setting exit criteria for a software goal — this knowledge should be read so each unit matches the goal's risk and clears an objective done-bar before downstream work compounds an upstream mistake.
+when-and-why-to-read: When shaping or reshaping a build roadmap — choosing a development style, the order of units to hand out, or exit criteria — read this because the wrong style compounds an early mistake.
 short-form: Use when shaping or reshaping a build roadmap — choosing a development style, choosing the order of units to hand out, or setting exit criteria for a software goal.
 gate: {kind: developer}
 surfaces:
@@ -17,8 +17,6 @@ Pick one style as your primary frame before you order the units. Each fits a dif
 **Vertical slice.** Start with the thinnest path end-to-end — one real request touching every layer — before thickening any of them. Use when the integration seams are the riskiest unknowns and a working skeleton keeps the team aligned on "done". Fits new features where you know what to build but not how the layers will talk.
 
 **Spike-then-harden.** Build a throwaway prototype of the one thing you don't understand, validate the approach, then discard it and build it properly. Use when there is a genuine technical unknown (unfamiliar API, unclear performance profile, novel algorithm) that blocks everything else. The spike is not the deliverable — the hardened version is.
-
-**Strangler-fig.** Introduce a new implementation path alongside the old one, route traffic to it incrementally, and delete the old path when migration is complete. Use for migrations and rewrites where you cannot replace atomically and must maintain a working system throughout.
 
 **Bottom-up.** Build foundational primitives first; compose them into higher-order behaviour last. Use when building a library or shared infrastructure where the interface must be right before consumers are written. Risky if the top-level requirements aren't settled — you may build the wrong primitives.
 

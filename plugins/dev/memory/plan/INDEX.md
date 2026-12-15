@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When an agent invokes /dev:plan to pause work and map an implementation, this knowledge should be read because implementation can proceed from a grounded path instead of making consequential decisions while editing.
+when-and-why-to-read: When an agent invokes /dev:plan to map an implementation before building, read this because it sets how the plan is written and when to split it.
 short-form: "Pause to write one right-sized implementation plan, then stop."
 slash: true
 rationale: >-

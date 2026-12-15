@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you are shaping what an LLM emits — reliable typed JSON, evals and quality gates, varied non-repetitive generation, or removing AI-writing tells — open this dir because it holds the output-engineering playbooks for those concerns.
+when-and-why-to-read: When shaping what an LLM emits, such as typed JSON, evals and quality gates, varied generation or removing AI writing tells, open this dir because it routes to the right playbook.
 short-form: LLM output engineering — structured output, evals/quality gates, output variety, sounding human.
 ---
 

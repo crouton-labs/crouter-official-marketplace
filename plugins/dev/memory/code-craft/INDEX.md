@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you are about to add defensive machinery or an unrequested optimization, propose a fallback or compatibility hedge, plan a refactor, migration, or cutover, write a catch block or a helper that feels generic, or choose between agent judgment and an algorithmic mechanism, this preference should be read because the shape committed before writing is much more expensive to undo after implementation.
+when-and-why-to-read: When facing a code-design choice — a fallback, guard, optimization, catch block, config read, comment, migration or refactor — and unsure which rule applies, open this dir because it routes to it.
 short-form: Default toward deletion, one authoritative path, explicit failure, and enforcement rather than defensive machinery.
 surfaces:
   - on: boot

@@ -72,4 +72,3 @@ Fix: Ensure postgres is running:
 Then retry: ./migrate --target production
 ```
 
-**Structured output** — emit JSON when the agent will consume the result programmatically. Raw human-readable text is fine for notification scripts or when the agent just needs to relay information to the user.

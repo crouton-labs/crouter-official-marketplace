@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When you must tell a person something on Slack — a question for them, a finished result, an alert — read this because a message sent as that person through their own Slack account never notifies them, so it looks delivered but nobody sees it.
+when-and-why-to-read: When you must tell a person something on Slack (a question, finished result or alert), read this because a message sent the usual way can go unseen.
 short-form: To notify a person on Slack, post as the bot with `crtr slack-bot post <user-id|channel-id>`; posting as them never pings them.
 surfaces:
   - on: command

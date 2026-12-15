@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When drafting the plan document itself, this knowledge should be read because a plan whose task table closes its own preconditions executes without an implementer discovering a missing input mid-build.
+when-and-why-to-read: When drafting the plan document itself, read this because a plan with unclosed preconditions makes implementers discover missing inputs mid-build.
 short-form: The plan artifact schema — overview, phases, verification, the task-row columns, parallel-safe and bounded task rules, the precondition-closure check, and the index-plan form.
 rationale: >-
   Task shape and plan structure rode at boot content inside the plan guide, charging every plan wake for a shape needed only at writing time. Plans also stored cross-cutting invariants once at the top where task-executing nodes never saw them, and shipped tasks assuming inputs no earlier task produced — both failures surfaced during implementation, the most expensive place to find them.

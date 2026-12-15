@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When drafting the design document itself, this knowledge should be read because each section then carries what a planner and implementer need, in the order a reviewer can audit.
+when-and-why-to-read: When drafting the design document itself, read this because it fixes the sections a planner and reviewer expect, and missing ones stall the next stage.
 short-form: The design artifact schema — the section sequence, what each section carries, the Decisions row shape, and the top-down versus bottom-up call.
 rationale: >-
   The full section template rode at boot content inside the design guide, charging every design wake for a shape needed only at writing time. Decisions rows also recorded choices without the concrete, current thing that made them necessary, so reviewers could not tell a load-bearing decision from a preference.

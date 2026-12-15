@@ -1,6 +1,6 @@
 ---
 kind: preference
-when-and-why-to-read: When you are declaring an ownership, identity, layering, or synchronization rule in prose, or are about to build on one you found, this preference should be read because an unenforced convention can already be false outside the file where someone remembered it.
+when-and-why-to-read: When declaring an ownership, identity, layering or synchronization rule in prose, or building on one you found, read this because an unenforced rule quietly stops holding.
 short-form: Ship tests or lint with ownership, layering, identity, and synchronization rules; prose explains but does not enforce.
 ---
 
