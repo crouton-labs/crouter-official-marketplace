@@ -45,15 +45,15 @@ To make something look great end to end, run [[web/design]]: it walks the steps 
 - [[web/frontend/scroll-animation]] — when animation tied to scroll position is allowed, four recipes, and the fallback.
 - [[web/frontend/texture]] — which pages earn grain, halftone, offset print colour, scanlines or deckled edges, and the limits.
 - [[web/frontend/interface-design]] — dashboards, admin panels, and tools: intent before code, subtle layering, monitoring and rule-builder patterns.
-- [[web/frontend/ux-principles]] — heuristics and evaluation frameworks (Nielsen, Norman, Shneiderman, Gestalt, Fitts, Hick) plus oversight UX for autonomous systems.
-- [[web/frontend/design-website]] — interactive product-design workflow producing a design document.
+- [[web/frontend/ux-principles]] — concrete usability failures and patterns for overseeing autonomous work.
+- [[web/frontend/design-website]] — show a rough example first. Create a spec and HTML reference for a requested design system.
 - [[web/frontend/role-ui-ux]] — UX-consultant role: opinions on flows and IA, no implementation.
 
 ## Copy
 
 - [[web/copy/voice]] — a voice and prose style: voice attributes, lexicon, syntax, rhythm, structure.
 - [[web/copy/ai-writing-tells]] — what makes prose read as generated, and what to cut.
-- [[web/copy/hooks-and-titles]] — hook types, formulas and title rules.
+- [[web/copy/hooks-and-titles]] — opening examples, title checks and delivering what the title promises.
 - [[web/copy/cta]] — choosing and writing one call to action, its mechanism, testing and accessibility.
 - [[web/copy/technical-articles]] — developer articles: thesis, structures, titles, hooks, drafting.
 - [[web/copy/plain-technical-english]] — ASD-STE100 Simplified Technical English rules.

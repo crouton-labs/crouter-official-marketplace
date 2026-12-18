@@ -16,30 +16,18 @@ For code examples and provider-specific patterns, see [[ai/output/structured-out
 
 ## The Quality Problem
 
-Constrained decoding has a cost. Tam et al. (2024) showed JSON constraints dropped math accuracy by 26–32 percentage points across tested models. The mechanism: forced key ordering means the model must generate answer tokens before reasoning tokens, disrupting sequential reasoning.
+Constrained decoding can affect accuracy. Tam et al. (2024) found a 26–32 percentage-point drop on math for the models and JSON constraints tested. Compare constrained and unconstrained outputs on your own cases if quality drops.
 
-The fix is schema design, not giving up on structured output. Enforcement is syntactic, not semantic — valid JSON can still be semantically wrong.
+Enforcement is syntactic, not semantic — valid JSON can still contain a wrong answer.
 
 ## Schema Design: The #1 Lever
 
 The PARSE paper (2025) found structural reorganization was the top optimization for extraction accuracy — more impactful than model choice or prompt engineering. A single ambiguous field name (`final_choice` alongside `potential_final_choices`) collapsed accuracy from **95% → 4.5%** in Instructor's experiments.
 
-### The reasoning field trick
+### Return what the caller can verify
 
-Put a `reasoning` or `thinking` field **first** in your schema. LLMs generate keys in order — reasoning before answer tokens restores chain-of-thought within structured output. Instructor showed this alone recovers accuracy from **33% → 92%** on GSM8K.
+For a source-based answer, use `answer` and `supporting_quote`. Allow both to be null when the passage contains no answer. Check that both are present or both null and that the quote occurs in the source. A matching quote alone does not prove it supports the answer.
 
-```json
-{
-  "type": "object",
-  "properties": {
-    "reasoning": { "type": "string", "description": "Step-by-step analysis before concluding" },
-    "answer": { "type": "string" },
-    "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
-  },
-  "required": ["reasoning", "answer", "confidence"],
-  "additionalProperties": false
-}
-```
 
 ### Rules that matter
 

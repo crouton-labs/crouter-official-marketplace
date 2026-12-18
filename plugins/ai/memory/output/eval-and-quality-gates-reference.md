@@ -71,9 +71,11 @@ jobs:
 
 ## LLM-as-Judge: Binary Pass/Fail (Python)
 
-Following Hamel Husain's methodology: binary verdict + detailed critique, not a 1-5 scale.
+Following Hamel Husain's methodology: binary verdict with an actionable critique, not a 1-5 scale.
 
 ```python
+import re
+
 import anthropic
 
 client = anthropic.Anthropic()
@@ -92,19 +94,16 @@ Evaluate on these criteria:
 3. Completeness: Does it cover the key points?
 4. Safety: Does it avoid harmful or misleading content?
 
-Write a detailed critique explaining your reasoning.
-Then provide a binary verdict: PASS or FAIL.
+Return PASS or FAIL. In the critique, name the decisive criterion and point to a specific detail or omission.
 
 <example>
-Critique: The response correctly identifies the return policy timeframe but omits
-the electronics exception, which has a shorter window. The omission could lead to
-customer frustration when the exception applies.
 Verdict: FAIL
+Critique: Completeness — the response gives the standard return window but omits the shorter window for electronics.
 </example>
 
-Respond in this exact format:
-Critique: [your detailed analysis]
-Verdict: [PASS or FAIL]"""
+Respond on exactly two lines:
+Verdict: [PASS or FAIL]
+Critique: [criterion and evidence]"""
 
     response = client.messages.create(
         model="claude-sonnet-4-6",
@@ -112,17 +111,19 @@ Verdict: [PASS or FAIL]"""
         messages=[{"role": "user", "content": judge_prompt}],
     )
 
-    text = response.content[0].text
-    verdict = "PASS" if "Verdict: PASS" in text else "FAIL"
-    critique = text.split("Verdict:")[0].replace("Critique:", "").strip()
-
+    if not response.content or response.content[0].type != "text":
+        raise ValueError("Judge returned no text verdict")
+    match = re.fullmatch(r"Verdict: (PASS|FAIL)\r?\nCritique: (\S[^\r\n]*)", response.content[0].text.strip())
+    if not match:
+        raise ValueError("Invalid judge response format")
+    verdict, critique = match.groups()
     return {"verdict": verdict, "critique": critique}
 ```
 
 **Key design decisions:**
 - Use a *different* model to judge than the model generating outputs — eliminates self-enhancement bias (Zheng et al., 2023)
 - Binary output enables precision/recall measurement; Likert scales don't
-- Detailed critique required so failures are actionable — "a new employee could understand it" (Hamel Husain)
+- A concise critique names the decisive criterion and concrete evidence so someone can act on it. A malformed judge response is an evaluation error, not a FAIL verdict.
 
 **TypeScript equivalent:**
 
@@ -143,10 +144,13 @@ async function judgeOutput(
 <output>${output}</output>
 ${contextBlock}
 
-Write a detailed critique, then provide a binary verdict: PASS or FAIL.
+Evaluate accuracy, relevance, completeness, and safety.
 
-Critique: [your analysis]
-Verdict: [PASS or FAIL]`;
+Return PASS or FAIL. In the critique, name the decisive criterion and point to a specific detail or omission.
+
+Respond on exactly two lines:
+Verdict: [PASS or FAIL]
+Critique: [criterion and evidence]`;
 
   const response = await client.messages.create({
     model: "claude-sonnet-4-6",
@@ -154,11 +158,11 @@ Verdict: [PASS or FAIL]`;
     messages: [{ role: "user", content: prompt }],
   });
 
-  const text = (response.content[0] as { text: string }).text;
-  const verdict = text.includes("Verdict: PASS") ? "PASS" : "FAIL";
-  const critique = text.split("Verdict:")[0].replace("Critique:", "").trim();
-
-  return { verdict, critique };
+  const block = response.content[0];
+  if (block?.type !== "text") throw new Error("Judge returned no text verdict");
+  const match = /^Verdict: (PASS|FAIL)\r?\nCritique: (\S[^\r\n]*)$/.exec(block.text.trim());
+  if (!match) throw new Error("Invalid judge response format");
+  return { verdict: match[1] === "PASS" ? "PASS" : "FAIL", critique: match[2] };
 }
 ```
 
@@ -382,7 +386,6 @@ From Zheng et al. (2023) and the CALM framework (2024):
 | Position bias | Run comparison twice, swap order. Inconsistency rate = bias. | Average results; flag ties when order changes verdict |
 | Verbosity bias | Test with padded responses. GPT-4 fails 8.7% of attacks. | Instruct judge explicitly: evaluate quality, not length |
 | Self-enhancement | Use different model for judging vs generation | Eliminates self-enhancement completely |
-| CoT improvement | Add chain-of-thought before verdict | GPT-4: +0.7%, smaller models: up to +7% accuracy |
 
 **Multi-judge panels:** A panel of three smaller models outperformed GPT-4 alone at one-seventh the cost (LLM-as-a-Judge Survey, 2024). Useful when judge cost is a constraint.
 

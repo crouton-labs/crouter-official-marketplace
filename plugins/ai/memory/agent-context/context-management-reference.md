@@ -1,6 +1,6 @@
 ---
 kind: knowledge
-when-and-why-to-read: When implementing context management and you need code, token splits or citations for budgeting, caching, RAG or compression, read this because the overview has no implementation detail.
+when-and-why-to-read: When implementing context management and you need code, token counting or citations for budgeting, caching, RAG or compression, read this because the overview has no implementation detail.
 short-form: Deep-dive companion to the context-management skill — worked examples and the full catalog the skill body points to.
 ---
 # Context Management Reference
@@ -11,46 +11,20 @@ Implementation patterns, code examples, and citations. This supplements the over
 
 ## Token Budget Allocation
 
-### Standard Split
-
-```
-System instructions:    10–15%   (~2,000–3,000 tokens in a 200K window)
-Tool definitions:       15–20%   (50 tools can consume 10K+ tokens)
-RAG / knowledge:        30–40%   (primary content; push to 60% for factual QA)
-Conversation history:   20–30%   (coding agents need more than chatbots)
-Output reserve:         10–15%   (pre-allocate this — truncated responses are worse)
-```
-
-Optimal utilization: **60–80%** of window. Perpetual edge-of-limit operation degrades response quality (Factory.ai).
-
-### Dynamic Token Counting (Anthropic)
+### Count the assembled request (Anthropic)
 
 ```typescript
 import Anthropic from "@anthropic-ai/sdk";
-
 const client = new Anthropic();
-const MAX_WINDOW = 200_000;
-const OUTPUT_RESERVE = 20_000;
-
-async function buildWithBudget(
-  system: string,
-  messages: Anthropic.MessageParam[],
-  ragChunks: string[],
-): Promise<Anthropic.MessageParam[]> {
-  const base = await client.messages.countTokens({ model: "claude-opus-4-5", system, messages });
-  let available = MAX_WINDOW - OUTPUT_RESERVE - base.input_tokens;
-
-  const included: string[] = [];
-  for (const chunk of ragChunks) {
-    const est = chunk.length / 4; // rough character-to-token estimate
-    if (available - est < 0) break;
-    included.push(chunk);
-    available -= est;
-  }
-
-  return [{ role: "user", content: included.join("\n\n") }, ...messages];
+const { input_tokens } = await client.messages.countTokens({
+  model, system, tools, messages, // include retrieved text in messages
+});
+if (input_tokens + maxOutputTokens > contextWindow) {
+  throw new Error("Trim retrieval or compact history, then count again");
 }
 ```
+
+Use the generation request's counting options, including any additional inputs. Set `contextWindow` for the selected model and reserve enough output for this task, including reasoning tokens where applicable. Estimate while ranking passages if needed, then count the final request.
 
 ---
 
@@ -206,8 +180,8 @@ function maskOldObservations(history: Turn[], windowSize = 10): Turn[] {
 
 ```typescript
 interface CompactionConfig {
-  tMax: number;      // trigger threshold — e.g., 0.85 * maxTokens
-  tRetained: number; // post-compression target — e.g., 0.50 * maxTokens
+  tMax: number;      // trigger before the next turn would exhaust input headroom
+  tRetained: number; // target below tMax so the next turn doesn't immediately compact again
 }
 
 async function maybeCompact(

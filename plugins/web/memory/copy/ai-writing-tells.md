@@ -166,7 +166,7 @@ Liang et al. (2023), _GPT detectors are biased against non-native English writer
 
 ## Cliché openers
 
-These all immediately disqualify the writer (the full opener catalog is in [[web/copy/hooks-and-titles]]):
+These all immediately disqualify the writer (see [[web/copy/hooks-and-titles]] for examples and what to write instead):
 
 **English**:
 

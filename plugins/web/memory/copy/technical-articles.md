@@ -34,7 +34,7 @@ If the idea doesn't pass any filter, find the angle that does.
 
 ## Titles
 
-Generate many title variants across different hook types, then revisit them once the full draft exists. Formulas and data are in [[web/copy/hooks-and-titles]].
+Generate many title variants across different hook types, then revisit them once the full draft exists. See [[web/copy/hooks-and-titles]] for examples and title checks.
 
 Constraints for developer audiences:
 
