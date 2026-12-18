@@ -16,7 +16,7 @@ Run these steps in order. Read each named document when you reach its step, not 
 
 - Existing project: read its `DESIGN.md`, tokens and two or three existing screens first. If it has a system, extend it: [[web/frontend/design-md]].
 - Restyling something that exists: [[web/frontend/redesign]] before touching a file.
-- Brief is thin and the work is large: [[web/frontend/design-website]] for the questions to ask.
+- For large work from a thin brief or an explicit full design-system request: [[web/frontend/design-website]] to distinguish a rough first example from a full specification and component reference.
 - Pick the kind: a marketing page ([[web/frontend/marketing-pages]], [[web/frontend/page-shapes]]) or an app, dashboard or tool ([[web/frontend/interface-design]]).
 
 ## 2. Set a direction

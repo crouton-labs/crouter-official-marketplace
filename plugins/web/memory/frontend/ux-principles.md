@@ -1,13 +1,13 @@
 ---
 kind: knowledge
-when-and-why-to-read: "When judging or justifying a UI decision against usability heuristics or laws (Nielsen, Gestalt, Fitts, Hick) or designing oversight of autonomous agents, read this because opinion is weak."
-short-form: UX principles, heuristics, and evaluation frameworks for any product — web, mobile, CLI, or AI — visual hierarchy, Gestalt, CRAP, Tufte's data-ink, Fitts, Hick, Jakob, Tesler and Miller, plus the oversight patterns for autonomous systems.
+when-and-why-to-read: "When diagnosing why a user misses an action, gets stuck, or has to oversee autonomous work, read this for concrete checks and ways to surface decisions and recovery."
+short-form: Walk the user’s task and diagnose hierarchy, grouping, interaction cost and feedback failures. For autonomous work, put pending decisions first, match the response to what blocked the work, keep an inspectable trace, and backtest rules before enabling them.
 rationale: >-
   The visual hierarchy, CRAP, data-ink, Jakob/Tesler/Miller and "how these map to slop" sections, and the Gestalt and Norman additions, are adapted from samber's frontend-design-deslop design-theory reference (github.com/samber/cc-skills, MIT). This document owns usability heuristics and the perception and interaction laws; the checklist of generated-looking tells is [[web/frontend/ai-tells]]; chart drawing is [[web/frontend/data-viz]].
 ---
 # UX principles
 
-Reference for evaluating and designing user experiences: frameworks and heuristics.
+Diagnose why a specific design fails the user's task. For interfaces that oversee autonomous work, put what needs a person ahead of what the system did.
 
 ## First Principles Before Frameworks
 
@@ -25,205 +25,39 @@ Three gates before reaching for any established pattern:
 
 ---
 
-## Visual hierarchy (the master tool)
+## Evaluate the rendered task
 
-Hierarchy is the single most effective lever for making something feel designed (Wathan and Schoger, Refactoring UI). The reader's eye should land on things in the order of their importance. Build hierarchy from five controls, in rough order of strength: size, weight, color/contrast, spacing, and position.
+Walk the shortest plausible route to the user's goal. At each step, check whether the next action is visible and understandable, the result is clear, and the person can recover. Report the exact failure and its effect, not just the name of a heuristic. For a formal survey on request, use [Nielsen's heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/).
 
-The common beginner mistake is making everything loud: bold the heading, color the label, box the section, shadow the card. Loud-everywhere is flat. To emphasize one thing, de-emphasize its neighbors.
+- **Hierarchy:** If the heading is bold, the label colored, the section boxed and the card shadowed, everything competes. De-emphasize neighbors. Make secondary text recede with contrast rather than shrinking it to illegibility. Check the hierarchy in grayscale before relying on a color accent; keep text readable.
+- **Proximity and alignment:** Put a label closer to its input than to the previous field. Try spacing and a shared alignment before drawing boxes around related items. If one action matters more, break the visual similarity there, not on every button. See [[web/frontend/visual-craft]] for layout details.
+- **Interaction cost:** An icon-only action far from the thing it affects is harder to find and hit; put it near the object with a clear label and usable target (Fitts). If equivalent-looking pricing plans stall a choice, name a recommended default and distinguish the plans by the decision that matters (Hick).
+- **Data density:** In a table prefer light row separators to heavy borders; label series directly where possible. A dense dashboard can be clearer than a sparse view filled with decoration. Decide what question each chart answers before adding it; see [[web/frontend/data-viz]].
+- **Wayfinding:** Replace navigation icons whose meaning depends on a tooltip with visible labels. On a long scrolling view, use headings or landmarks so people can tell where they are and return to a section.
+- **Feedback and recovery:** Don't block the flow with a modal for routine information. Reserve confirmation for consequential actions so people still read it. A silent failure leaves the person unable to decide whether to retry; show what happened and the available recovery.
 
-To make secondary text recede, lower its contrast rather than shrinking it to illegibility. Establish three tiers (primary, secondary, tertiary) and assign every element to one. Design in grayscale first so hierarchy comes from size/weight/space, then add color last and sparingly — if it reads in grayscale, color is decoration you can afford, not a crutch you depend on.
+Use the cause to give the fix: "these cards have no proximity grouping" tells someone what to inspect; "make it less generic" doesn't. See [[web/frontend/ai-tells]] for visual symptoms and [[web/frontend/states-and-interactions]] for control behavior.
 
----
+## Oversight of autonomous work
 
-## Nielsen's 10 Usability Heuristics
+For background agents, pipelines, scheduled jobs and approval flows, separate what needs a person now from what they might inspect later. Lead with blocked decisions and show whether the relevant work is running, paused, idle or failed; show how long it has been blocked when that helps someone prioritize. A notification must earn the interruption and be dismissible. Keep completed runs, output metrics and tool activity out of the main view unless they help the person decide or act. If the overview includes power controls, make the on/off state clear and guard consequential changes with confirmation or undo.
 
-The most widely cited UX evaluation framework. Use for heuristic evaluation of any interface.
+### Match the action to the reason for interrupting
 
-| # | Heuristic | What to Check |
-|---|-----------|---------------|
-| 1 | **Visibility of system status** | Does the system keep users informed through timely, appropriate feedback? |
-| 2 | **Match between system and real world** | Does it use familiar language, concepts, and conventions? Information appears in natural order? |
-| 3 | **User control and freedom** | Can users undo, redo, and escape unwanted states easily? Clear "emergency exits"? |
-| 4 | **Consistency and standards** | Do same words/actions/situations mean the same thing everywhere? Follows platform conventions? |
-| 5 | **Error prevention** | Does design prevent problems before they occur? Confirmation for risky actions? |
-| 6 | **Recognition over recall** | Are options, actions, and information visible or easily retrievable? Minimal memory load? |
-| 7 | **Flexibility and efficiency** | Accelerators for experts? Shortcuts? Customizable frequent actions? |
-| 8 | **Aesthetic and minimalist design** | Only relevant information shown? No visual noise competing with essential content? |
-| 9 | **Help users recognize, diagnose, and recover from errors** | Error messages in plain language? Specific? Suggest solutions? |
-| 10 | **Help and documentation** | Searchable, task-focused, concise help available when needed? |
+| What happened | What the person gets |
+| --- | --- |
+| Work finished and the result warrants their attention | A short explanation they can dismiss; no action required. |
+| The system has one proposed action that needs permission | The exact proposed action and consequences, with approve and reject in view. |
+| There are several valid ways forward | A choice with concrete consequences for each option and a recommendation. |
+| The system needs a fact it can't infer | Explain why it needs that fact and ask for just the missing input. |
+| A tool failed or work cannot continue | Say what failed and show the available recovery: retry, ignore or take over. |
 
-Source: Nielsen Norman Group (1994, updated 2024).
+Put enough information to decide on the same page as the action. Resolve simple decisions inline when the channel supports it; for complex ones, link directly to the relevant details and action. Batch low-priority notices and chain related decisions where it saves reopening context. Match the channel to urgency and the person's habits; don't use more urgent wording to compensate for missing context.
 
----
+### Keep an inspectable history apart from pending actions
 
-## Don Norman's Design Principles
+Show recent runs in reverse chronological order, labeled by what triggered them, what they did, and their outcome and duration, not just by timestamp. If one agent can own several runs, let people drill down from the agent to a run to its steps, using the product's own names. In the run detail, show the steps in execution order with expandable inputs, tools and outputs, like a Datadog trace. Add search and filters when runs accumulate and export when people need to analyze the history elsewhere. Show success/failure, duration/spend or task counts where they help with that inspection.
 
-Six concepts from *The Design of Everyday Things*. These apply to physical and digital products alike.
+### Backtest a rule before enabling it
 
----
-
-## Shneiderman's 8 Golden Rules
-
-Complements Nielsen — more prescriptive about interaction design.
-
----
-
-## Gestalt Principles of Visual Perception
-
-How humans group and interpret visual elements. Essential for layout decisions.
-
-Use these to imply structure without drawing boxes, borders, and arrows (which add noise). This is why a well-spaced bento grid reads as organized with no dividers at all. Proximity is stronger than a shared border; breaking similarity deliberately (one differently-styled button) is how you signal "this is the primary action."
-
----
-
-## CRAP: contrast, repetition, alignment, proximity
-
-Robin Williams' four principles, the most portable checklist in design.
-
-- **Contrast**: if two elements are not the same, make them very different. Timid contrast (16px vs 18px, gray vs slightly-grayer) reads as a mistake. Push differences hard.
-- **Repetition**: repeat visual motifs (a radius, a spacing unit, an accent, a type treatment) to unify and to teach the user the system.
-- **Alignment**: nothing should be placed arbitrarily. Every element aligns to something. Strong left or grid alignment beats centered-everything.
-- **Proximity**: group related items, separate unrelated ones, using space. A layout that passes CRAP rarely looks like slop, because slop is usually weak contrast plus arbitrary placement plus uniform spacing.
-
----
-
-## Signal vs noise and data-ink (Tufte)
-
-- Prefer light row separators to heavy table borders
-- Drop chart junk
-- Label directly instead of with a legend when possible
-- Ask "what one decision does this view support?" before adding anything — one question per visualization
-
-Density is fine; noise is not. A dense dashboard with a high data-ink ratio reads as expert; a sparse one full of decoration reads as a toy. How to draw the chart itself is in [[web/frontend/data-viz]].
-
----
-
-## Fitts's Law & Interaction Cost
-
-**Implications:**
-- Important actions should be large and near the user's current focus
-- Edge/corner positions are effectively infinite size (cursor stops at screen edge)
-- Contextual menus (right-click, long-press) reduce distance to zero
-- Tiny click targets (icon-only buttons, cramped nav items) violate this directly
-
----
-
-## Hick's Law
-
-Decision time increases logarithmically with the number of choices.
-
----
-
-## Jakob's, Tesler's and Miller's laws
-
----
-
-## How these map to slop
-
-Slop is usually a theory failure, not a taste failure. The AI-default look is flat (no signifiers), uniformly spaced (no proximity grouping), centered (no alignment intent), low-contrast (timid hierarchy), and decoration-heavy (low data-ink).
-
-Naming the violated principle is faster than naming the visual tell: "this section has no hierarchy" or "these cards have no proximity grouping" is more actionable than "make it less generic." When auditing, ask which principle each weak area violates, then fix the principle. The tells themselves are listed in [[web/frontend/ai-tells]].
-
----
-
-## Information Architecture Principles
-
-How to organize and label content so users find what they need.
-
----
-
-## Evaluation Methods
-
-### Heuristic Evaluation
-Walk through the interface and evaluate against each heuristic. Note severity (cosmetic → catastrophic). 3-5 evaluators catch ~75% of issues.
-
-### Cognitive Walkthrough
-Simulate a user's thought process step-by-step through a task. At each step: Will the user know what to do? Will they notice the correct action? Will they understand the feedback?
-
-### The Five "Why" Usability Questions
-For any screen or interaction:
-1. What can the user do here?
-2. How will they know what to do?
-3. What feedback will they get?
-4. How do they recover from mistakes?
-5. What's the fastest path to their goal?
-
----
-
-## Autonomous & Agent System UX
-
-Patterns for interfaces where humans oversee automated or semi-autonomous systems — background agents, pipelines, scheduled jobs, monitoring tools, approval workflows.
-
-### Information Hierarchy: Agents > Missions > Tasks
-
-Autonomous systems operate in layers. **Agents** have **missions** (goal-directed runs), missions contain **tasks** (discrete steps). Design navigation and detail views around this hierarchy — users zoom in from system status to individual task inspection.
-
-### Overview Panel
-
-The entry point. Users arrive not knowing what their system has been doing. Answer four questions immediately:
-
-1. **Current state** — Is the system idle, running, paused, errored? Use hardware-button-inspired status indicators with clear on/off affordances. Pair power controls with blocking confirmation or undo patterns to prevent accidental state changes.
-2. **Recent missions** — What completed recently? Treat as a project-management-style task list with status, duration, and outcome.
-3. **Pending human actions** — What's blocked waiting for me? This must be the most prominent element. When empty, design the empty state as a reward — users want "inbox zero."
-4. **Output KPIs** — How much work was done? Keep to 2-4 high-signal metrics. Tesla's instrument cluster is a good reference: a small number of KPIs with strong visual hierarchy.
-
-### Resolution Flow Taxonomy
-
-When an autonomous system needs human intervention, the interaction falls into one of five types. Each requires different UI:
-
-| Type | System State | User Action | UI Pattern |
-|------|-------------|-------------|------------|
-| **Communication** | Task succeeded but criticality warrants informing a human | None — read and dismiss | Notification with context summary |
-| **Validation** | Solution found but risk too high to auto-execute | Approve / reject | Tinder-style swipe or inline approve/reject with full context visible. Supports automatic chaining to next item |
-| **Decision** | Multiple valid resolutions identified | Choose one | Option cards or buttons with context and implications for each choice |
-| **Context** | Missing information the system cannot infer | Provide data | Informational context page leading to a focused form. Show WHY the information is needed |
-| **Error** | Tool failure, timeout, or unrecoverable state | Retry, ignore, or take over | Error explanation + recovery options + manual takeover path |
-
-Design each flow to maximize conversion rate: large CTAs, urgency markers, sufficient context to decide without leaving the page.
-
-### Notification Design
-
-Notifications bridge the system and the human. Get these wrong and oversight breaks down.
-
-- **Channel fit** — Match the medium (Slack, email, push, SMS) to user habits and urgency level
-- **Concise subjects** — 30-60 characters for subject/title, 50-120 for preview. Over half of emails are read in under 10 seconds
-- **Strategic triggering** — Don't bombard. Trigger on: action type required (validation, information, error), criticality level, or duration blocked. Batch low-priority notifications
-- **Landing page conversion** — The notification lands users on a resolution surface. For simple actions (yes/no), resolve inline. For complex actions, use the landing to provide context and a CTA into the full resolution flow
-
-### Activity Log & Trace Inspection
-
-Not every mission involves a human. The activity log is where users audit, debug, and build confidence.
-
-- **Reverse-chronological timeline** — most searches are for recent missions
-- **Rich labels** — show trigger source, tools used, outcome, duration. Users search by topic, not timestamp
-- **Filters and search** — missions accumulate fast
-- **Save and export** — analysis may happen elsewhere or across sessions
-- **Mission detail as trace** — users debug chronologically, task by task. Show each task's input, processing, and output. Datadog traces are a strong reference: expandable timeline with metadata at each node
-- **Header KPIs** — success/failure, duration/spend, task count by type
-
-### Minimum-Workload Oversight
-
-The goal of human oversight is amplification, not burden. Design principles:
-
-- Offer options instead of open-ended questions
-- Summarize instead of oversharing — the system should do the synthesis
-- Chain related tasks so humans stay in flow rather than context-switching
-- Show time-blocked (how long the system has waited) to communicate urgency without nagging
-- One person should be able to oversee the work of many agents
-
-### Backtesting as Confidence Pattern
-
-Before any automated rule goes live, let users simulate against historical data: "These conditions would have triggered 23 times last week." This is borrowed from quantitative trading and applies to any configurable automation — alert thresholds, trigger conditions, routing rules.
-
----
-
-## Anti-Patterns
-
-- **Mystery meat navigation** — Icons/labels that don't communicate function
-- **Modal abuse** — Blocking the user's flow for non-critical information
-- **Infinite scrolling without landmarks** — No sense of position or progress
-- **Confirmation fatigue** — Asking "are you sure?" so often users stop reading
-- **Feature soup** — Exposing every capability at once without hierarchy
-- **Clever over clear** — Creative labels/icons that sacrifice understandability
-- **Inconsistent patterns** — Same action works differently in different places
-- **Silent failure** — Something went wrong but nothing tells the user
+Let people simulate a configurable automation against historical data before it goes live. Show a concrete result, such as "These conditions would have triggered 23 times last week." Use this for alert thresholds, trigger conditions and routing rules.

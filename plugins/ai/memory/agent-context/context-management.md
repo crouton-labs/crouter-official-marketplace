@@ -6,37 +6,11 @@ short-form: Token budgeting, placement effects, RAG, prompt caching, compression
 
 # Context Management
 
-Context is a finite budget. How you allocate it — and where you place things within it — determines quality as much as what you put in. More context isn't always better. This skill covers the mechanics of transformer attention, the tradeoffs in retrieval and compression, and the patterns that hold up in production.
+## Budget the request you send
 
-For implementation patterns and code examples, see [[ai/agent-context/context-management-reference]].
+Count system instructions, tool schemas, retained history and retrieved text together. Reserve room for the output the task needs. If the request is too large, drop irrelevant passages and old tool results before cutting instructions or evidence needed for the next decision. See [[ai/agent-context/context-management-reference]] for counting and compaction examples.
 
-## The Attention Economics Model
-
-LLMs don't read context uniformly. Liu et al. (Stanford/Berkeley, 2024) established the U-shaped recall curve: content at the beginning and end of context is processed effectively; middle content suffers 20–30% accuracy drops. In their tests, models performed *better with no documents at all* than with documents where the answer was buried in the center.
-
-This isn't a model-specific quirk. It's a structural property of transformer attention, confirmed across every architecture tested. **You cannot prompt your way out of it.**
-
-The U-curve also isn't static — it shifts with how full the context window is:
-
-- **Below 50% fill:** Primacy dominates. Put critical content first.
-- **Above 50% fill:** Primacy inverts. First-position accuracy drops below middle. Put critical content last.
-- The transition is sharp around the 50% threshold (arXiv 2508.07479).
-
-Practical consequence: if you're targeting 70% context utilization (which is the right range), your critical content belongs at the end, not the top.
-
-## Token Budget Allocation
-
-Optimal utilization is **60–80% of the context window**. Below 60% is over-provisioning. Above 80% risks mid-task overflow. Operating permanently at the edge degrades response quality (Factory.ai).
-
-| Section | % of Window | Notes |
-|---|---|---|
-| System instructions | 10–15% | Bloating causes models to *ignore* instructions, not follow more |
-| Tool definitions | 15–20% | 50 tools can consume 10,000+ tokens — often underestimated |
-| Knowledge / RAG | 30–40% | Primary content. Push to 60% for factual QA, shrink history to 10% |
-| Conversation history | 20–30% | Coding agents need more than chatbots |
-| Output reserve | 10–15% | Pre-allocate this — running out causes truncated responses |
-
-**The 100:1 rule:** Production input-to-output ratios are approximately 100:1 by token count. Context costs dominate. Optimization here has the highest ROI.
+Liu et al. (2024) found that models could miss evidence buried in the middle of a long input. Position effects vary with the model and input length (arXiv 2508.07479). Check retrieval and answer quality at the lengths you actually use rather than targeting a fixed percentage of the window.
 
 ## Claimed vs. Effective Context Length
 

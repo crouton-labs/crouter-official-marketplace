@@ -1,7 +1,7 @@
 ---
 kind: knowledge
 when-and-why-to-read: When applying prompting-effectively and you need its worked examples or full catalog, read this because the overview points here for the examples it leaves out.
-short-form: Deep-dive companion to the prompting-effectively skill — zone separation, XML semantics, internal formatting, tone registers, example patterns, repetition, long-context placement, and the full prompt-architecture diagram, with worked examples.
+short-form: Deep-dive companion to the prompting-effectively skill — zone separation, XML semantics, internal formatting, tone registers, example patterns, checks for missed rules, long-context placement, and the full prompt-architecture diagram, with worked examples.
 ---
 # Prompting Effectively — Reference
 
@@ -180,9 +180,8 @@ Production system prompts use a deliberate escalation pattern:
 2. **Default**: "Claude does..." / "Claude avoids..."
 3. **Instruction**: "You should..." / "Always prefer..."
 4. **Hard rule**: "NEVER..." / "MUST..." / "CRITICAL:..."
-5. **Repeated hard rule**: Same rule in multiple sections, different framing
 
-The most critical rules (safety, copyright, privacy) appear at levels 4–5. Most behavioral guidance sits at 2–3. Overusing level 4–5 dilutes their effect.
+Reserve level 4 for hard boundaries such as safety, copyright or privacy requirements. Most behavioral guidance sits at levels 2–3.
 
 ---
 
@@ -237,24 +236,11 @@ Always place examples adjacent to the rules they illustrate. Never put all examp
 
 ---
 
-## Repetition as a Design Tool
+## When a Rule Gets Missed
 
-### What to Repeat
+Place the rule where it governs the decision. If testing shows the rule holds in general but gets missed in a specific tool path, turn it into a check there rather than adding copies throughout the prompt.
 
-- Safety boundaries
-- The 2–3 most important behavioral rules
-- Constraints that apply across multiple tool/feature contexts
-
-### What NOT to Repeat
-
-- Personality traits (once is enough)
-- Formatting preferences
-- General tone guidance
-
-### Why Repeat
-
-1. **Attention dilution** — in a 10,000+ token prompt, a rule stated once may be diluted. Critical rules restated in 2–3 locations are more reliably followed.
-2. **Different framing for different contexts** — a copyright rule might appear as an abstract principle in one section, a concrete constraint in search instructions, and a self-check in a "before responding" checklist.
+For example, the system rule says, “Delete files only after the user confirms.” If the agent still calls the deletion tool too early, add this to that tool's instructions: “If the user hasn't confirmed this deletion, ask for confirmation and stop before calling the tool.” The boundary hasn't changed; the tool instructions now say exactly when to stop.
 
 ---
 
@@ -389,7 +375,7 @@ When the input is large, three techniques materially improve retrieval — this 
 Analyze the report. Identify strategic advantages and Q3 focus areas.
 ```
 
-- **Ground responses in quotes.** For accuracy in long documents, have the model extract relevant quotes first (`<quotes>`), then reason from them (`<analysis>`). This cuts through the noise.
+- **Ground responses in quotes.** For claims that depend on long documents, ask for the relevant passage and its source alongside each conclusion. If no passage supports a claim, say so rather than guessing.
 
 ---
 
@@ -420,7 +406,7 @@ Analyze the report. Identify strategic advantages and Q3 focus areas.
 │                                             │
 │ <domain_specific_rules>                     │
 │   Search, copyright, formatting, etc.       │
-│   Repetition of critical cross-cutting rules│
+│   Checks where the decisions are made       │
 │ </domain_specific_rules>                    │
 │                                             │
 │ Contextual metadata (date, location)        │

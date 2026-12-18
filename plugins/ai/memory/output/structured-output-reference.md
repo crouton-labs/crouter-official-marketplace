@@ -17,7 +17,6 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 
 const ExtractionSchema = z.object({
-  reasoning: z.string().describe("Step-by-step analysis before concluding"),
   entities: z.array(z.object({
     name: z.string().describe("Full entity name as it appears in text"),
     type: z.enum(["person", "organization", "location"]),
@@ -42,7 +41,6 @@ const result = ExtractionSchema.parse(JSON.parse(response.content[0].text));
 ```typescript
 import { z } from "zod/v4";
 const schema = z.object({
-  reasoning: z.string().meta({ description: "Analysis before answer" }),
   answer: z.number().int(),
 });
 const jsonSchema = z.toJSONSchema(schema);
@@ -61,7 +59,6 @@ import { z } from "zod";
 // OpenAI Zod constraints: no .optional() — use z.union([z.string(), z.null()])
 // No z.record(), max 5 nesting levels, max 100 properties per object
 const ClassificationSchema = z.object({
-  reasoning: z.string().describe("Chain-of-thought before final classification"),
   category: z.enum(["bug", "feature", "question", "documentation"]),
   priority: z.enum(["critical", "high", "medium", "low"]),
   assignee: z.union([z.string().describe("GitHub username"), z.null()]),
@@ -84,13 +81,13 @@ const result = completion.choices[0].message.parsed; // fully typed, no parse st
 Instructor wraps any provider and feeds validation errors back into the conversation as a retry.
 
 ```python
+import re
 import instructor
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field, field_validator
 from anthropic import Anthropic
 from typing import Literal
 
 class ContractClause(BaseModel):
-    reasoning: str  # first field — chain-of-thought before extraction
     clause_type: Literal["liability", "termination", "payment", "IP", "other"]
     obligation_party: str = Field(description="Which party bears this obligation")
     effective_date: str = Field(description="ISO 8601 date or 'upon signing'")
@@ -143,7 +140,6 @@ import { anthropic } from "@ai-sdk/anthropic";
 import { z } from "zod";
 
 const ReportSchema = z.object({
-  reasoning: z.string(),
   title: z.string().describe("Descriptive title under 80 characters"),
   sections: z.array(z.object({
     heading: z.string(),
@@ -228,21 +224,18 @@ for await (const element of elementStream) {
 }
 ```
 
-### Reasoning field position
+### Evidence for a classification
+
+If a reviewer needs to check a classification, return the relevant source excerpt with the result. For example, for an issue containing “The settings page returns a 500 when I click Save”:
 
 ```json
-// BAD — answer before reasoning disrupts sequential chain-of-thought
 {
-  "verdict": "liable",
-  "reasoning": "..."
-}
-
-// GOOD — reasoning first; recovers 33% → 92% on math benchmarks (Instructor/GSM8K)
-{
-  "reasoning": "...",
-  "verdict": "liable"
+  "category": "bug",
+  "supporting_quote": "The settings page returns a 500 when I click Save"
 }
 ```
+
+Check that the excerpt occurs in the issue. Whether the excerpt supports the category is a separate check.
 
 ### Optional fields
 
@@ -360,14 +353,11 @@ z.string().refine(s => s !== "unknown" && s !== "N/A", "Must be a specific value
 **Cause**: `max_tokens` hit before generation completed.
 **Fix**: set `max_tokens` generously. FSM-based frameworks (vLLM + XGrammar) can resume from a saved FSM state; in hosted APIs, retry is the only option.
 
-### 3. Reasoning degradation
+### 3. Accuracy drops with constrained output
 
-**Symptom**: accuracy drops on multi-step tasks compared to unstructured prompting.
-**Cause**: key ordering in schema forces model to generate conclusions before reasoning, breaking sequential chain-of-thought. Schall & de Melo (RANLP 2025) showed this causes semantic drift from accumulated low-probability token selection.
-**Fix (ranked)**:
-1. `reasoning` field first in schema — recovers most quality loss at zero cost
-2. Two-pass: generate free text, then convert to JSON (2x inference cost, near-baseline accuracy)
-3. Use a larger model — Opus has more internal diversity than Sonnet/Haiku
+**Symptom**: accuracy drops on multi-step tasks compared to unconstrained output.
+**Cause**: constraints can change which tokens are available to the model, which can change the answer (Schall & de Melo, RANLP 2025).
+**Fix**: compare both modes on representative inputs and simplify the schema if constrained output underperforms. If the task still needs a typed result, try generating a plain answer first, then extracting the result into the schema. Validate the extracted result against the answer and source; the second call adds latency and another chance for error.
 
 ### 4. Constraint budget exceeded (Anthropic)
 
@@ -398,7 +388,6 @@ z.string().refine(s => s !== "unknown" && s !== "N/A", "Must be a specific value
 | Metric | Value | Source |
 |---|---|---|
 | Accuracy drop from JSON constraints | 26–32 percentage points on math tasks | Tam et al. 2024 |
-| Accuracy recovery from reasoning-first | 33% → 92% on GSM8K | Instructor blog 2024 |
 | Field naming collapse | 95% → 4.5% from ambiguous siblings | Instructor blog 2024 |
 | Description-driven error reduction | Up to 64.7% | PARSE 2025 |
 | Flattening as top optimization | 55% of successful schema improvements | PARSE 2025 |

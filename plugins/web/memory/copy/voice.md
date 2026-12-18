@@ -331,7 +331,7 @@ Macrostructures across the piece.
 
 #### 4.1 Openings (hooks)
 
-The full catalog is in [[web/copy/hooks-and-titles]]. State 3–5 permitted hook types per channel grouping. **Forbid**:
+See [[web/copy/hooks-and-titles]] for opening techniques and examples. State 3–5 permitted hook types per channel grouping. **Forbid**:
 
 - Dictionary-definition openings ("Productivity, defined as...")
 - "In today's fast-paced world", "À l'heure du tout-numérique"
