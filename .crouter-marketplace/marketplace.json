@@ -1,6 +1,6 @@
 {
   "name": "crouter-official-marketplace",
-  "version": "8.3.3",
+  "version": "8.3.4",
   "owner": {
     "name": "Silas Rhyneer",
     "email": "rhyneer.silas@gmail.com"
@@ -9,7 +9,7 @@
     {
       "name": "ai",
       "source": "./plugins/ai",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "description": "Skills for building with LLMs and designing for agents \u2014 prompt architecture, agent interface design (UI/UX/CLI/tools), multi-agent orchestration, LLM output quality, and agentic testing.",
       "keywords": [
         "llm",
@@ -61,7 +61,7 @@
     {
       "name": "web",
       "source": "./plugins/web",
-      "version": "1.6.1",
+      "version": "1.6.2",
       "description": "Knowledge for web development workflows \u2014 visual direction for customer-facing pages, structure, page shapes and copy for marketing pages, type/colour/motion craft, a checklist of AI-generated tells, imagery and real brands, control states, responsive layout, dark mode, charts, design review and redesign, interface craft for dashboards and tools, UX heuristics, the interactive design workflow, HTML design-review mockups, the UX-consultant role, and frontend debugging.",
       "keywords": [
         "web",
