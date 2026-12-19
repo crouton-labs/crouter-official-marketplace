@@ -8,7 +8,7 @@ surfaces:
   - on: read
     match:
       - "**/remotion.config.*"
-      - "**/Root.tsx"
+      - "**/src/remotion/Root.tsx"
     at: preview
   - on: command
     match:

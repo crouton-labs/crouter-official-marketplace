@@ -5,14 +5,6 @@ short-form: "Chrome extension (MV3) architecture: five execution contexts, how t
 rationale: >-
   Adapted from samber/cc-skills (github.com/samber/cc-skills, MIT), skill chrome-extension (SKILL.md). This document owns extension architecture and routing; each linked document under web/chrome-extension owns one context or API area, and [[web/chrome-extension/crxjs]] owns the CRXJS build.
 surfaces:
-  - on: read
-    match:
-      - "**/manifest.json"
-      - "**/background.ts"
-      - "**/background.js"
-      - "**/content-script*"
-      - "**/service-worker.*"
-    at: preview
   - on: command
     match:
       - "*crxjs*"
